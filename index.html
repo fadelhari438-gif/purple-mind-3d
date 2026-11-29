@@ -2909,7 +2909,8 @@ async function updateApplicationStatusInSheet(id, status) {
             window.pmSetAppStatus = function (appid, st) {
                 const app = state.applications.find(function (a) { return a.id === appid; });
                 if (app) {
-                    app.status = st;
+                    app.status = st;updateApplicationStatusInSheet(appid, st);
+
                     persistState();
                     renderRecruitment();
                     renderRoleViews();
@@ -3135,14 +3136,17 @@ async function updateApplicationStatusInSheet(id, status) {
                             return;
                         }
 
-                        state.applications.unshift({
-                            id: "APP-" + Math.floor(100 + Math.random() * 900),
-                            name: name,
-                            position: pos,
-                            contact: contact,
-                            note: note,
-                            status: "รอตรวจสอบ",
-                            time: currentClock()
+                const newApp = {
+  id: "APP-" + Math.floor(100 + Math.random() * 900),
+  name: name,
+  position: pos,
+  contact: contact,
+  note: note,
+  status: "รอตรวจสอบ",
+  time: currentClock()
+};
+state.applications.unshift(newApp);
+sendApplicationToSheet(newApp);
                         });
                         persistState();
                         recForm.reset();
@@ -3185,7 +3189,12 @@ async function updateApplicationStatusInSheet(id, status) {
                 renderQuiz();
                 renderFlashcard();
                 renderAiMessages();
-                renderRecruitment();
+                renderRecruitment();syncApplicationsFromSheet(function (apps) {
+  state.applications = apps;
+  persistState();
+  renderRecruitment();
+});
+
                 renderBugs();
             }
 
