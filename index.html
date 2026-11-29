@@ -1,1 +1,3173 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PURPLE MIND 3D (2026 Edition) — ศูนย์รวมองค์ความรู้ ระบบยศและเลเวล และระบบปฏิบัติการ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        /* =========================================================================
+           1. THEME TOKENS & 3D NEON-PURPLE / CYAN / GOLD PALETTE (#090512)
+           ========================================================================= */
+        :root {
+            --bg-void: #090512;
+            --bg-deep: #0e071e;
+            --bg-card: rgba(27, 14, 54, 0.96);
+            --bg-sub: rgba(13, 7, 28, 0.98);
+            --bg-input: #080414;
+            --border-purple: rgba(168, 85, 247, 0.40);
+            --border-bright: rgba(192, 132, 252, 0.78);
+            --border-gold: rgba(250, 204, 21, 0.58);
+            --border-cyan: rgba(34, 211, 238, 0.56);
+            --text-main: #f8f5ff;
+            --text-soft: #e2d6ff;
+            --text-muted: #a392cc;
+            --purple-neon: #a855f7;
+            --purple-vivid: #7e22ce;
+            --gold-main: #facc15;
+            --gold-amber: #f59e0b;
+            --cyan-main: #22d3ee;
+            --emerald-ok: #34d399;
+            --rose-err: #fb7185;
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --radius-pill: 999px;
+            --shadow-3d: 0 18px 42px rgba(2, 1, 8, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+            --shadow-btn-purple: 0 4px 0 #4c1d95, 0 10px 22px rgba(139, 92, 246, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            --shadow-btn-gold: 0 4px 0 #92400e, 0 10px 22px rgba(250, 204, 21, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+            --shadow-btn-cyan: 0 4px 0 #0e7490, 0 10px 22px rgba(34, 211, 238, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            --shadow-btn-ghost: 0 3px 0 rgba(7, 3, 16, 0.92), 0 6px 14px rgba(2, 1, 8, 0.58);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            min-width: 0;
+        }
+
+        /* Prevent any pseudo-element or SVG child from intercepting pointer events */
+        *::before, *::after, svg, svg * {
+            pointer-events: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            width: 100%;
+            max-width: 100%;
+            background-color: var(--bg-void);
+            background-image:
+                radial-gradient(ellipse 92% 46% at 50% -10%, rgba(168, 85, 247, 0.28), transparent 72%),
+                radial-gradient(circle at 8% 24%, rgba(34, 211, 238, 0.12), transparent 44%),
+                radial-gradient(circle at 92% 18%, rgba(250, 204, 21, 0.12), transparent 44%),
+                linear-gradient(180deg, #090512 0%, #0e071e 50%, #090512 100%);
+            color: var(--text-main);
+            font-family: "Noto Sans Thai", "Inter", system-ui, -apple-system, sans-serif;
+            line-height: 1.64;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================================================
+           2. TAP / CLICK GUARANTEES & FULL TEXT VISIBILITY
+           ========================================================================= */
+        button, .btn, .tab-btn, .chip-btn, .option-btn, [data-action], [data-tab], [data-kfilter], [data-role] {
+            pointer-events: auto;
+            touch-action: manipulation;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: inherit;
+            position: relative;
+            z-index: 2;
+            max-width: 100%;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            overflow: visible;
+        }
+
+        input, select, textarea, label {
+            pointer-events: auto;
+            touch-action: manipulation;
+            max-width: 100%;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .pm-container {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 14px 12px 88px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        @media (min-width: 768px) {
+            .pm-container {
+                padding: 24px 24px 96px;
+                gap: 22px;
+            }
+        }
+
+        .glass-3d {
+            width: 100%;
+            max-width: 100%;
+            background: linear-gradient(165deg, rgba(31, 17, 62, 0.96) 0%, rgba(13, 7, 29, 0.99) 100%);
+            border: 1px solid var(--border-purple);
+            border-radius: var(--radius-xl);
+            padding: 16px;
+            box-shadow: var(--shadow-3d);
+            overflow: visible;
+        }
+
+        @media (min-width: 768px) {
+            .glass-3d {
+                padding: 24px;
+            }
+        }
+
+        .glass-gold {
+            border-color: var(--border-gold);
+            box-shadow: 0 20px 46px rgba(2, 1, 8, 0.88), 0 0 0 1px rgba(250, 204, 21, 0.22), inset 0 1px 0 rgba(254, 240, 138, 0.14);
+        }
+
+        .sub-3d {
+            width: 100%;
+            max-width: 100%;
+            background: linear-gradient(165deg, rgba(21, 11, 44, 0.97) 0%, rgba(11, 6, 24, 0.99) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.32);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            box-shadow: 0 10px 24px rgba(2, 1, 8, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow: visible;
+        }
+
+        /* =========================================================================
+           3. TYPOGRAPHY & PILLS (NEVER CLIPPED)
+           ========================================================================= */
+        .h1-hero {
+            margin: 0;
+            font-size: clamp(1.45rem, 4.3vw, 2.42rem);
+            font-weight: 800;
+            line-height: 1.24;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            overflow: visible;
+            background: linear-gradient(95deg, #ffffff 0%, #e9d5ff 46%, #fde047 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .h2-sec {
+            margin: 0;
+            font-size: clamp(1.16rem, 2.5vw, 1.54rem);
+            font-weight: 800;
+            line-height: 1.32;
+            color: var(--text-main);
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            overflow: visible;
+        }
+
+        .h3-card {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.38;
+            color: var(--text-main);
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            overflow: visible;
+        }
+
+        .p-soft {
+            margin: 0;
+            font-size: 0.93rem;
+            color: var(--text-soft);
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            overflow: visible;
+        }
+
+        .p-muted {
+            margin: 0;
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            overflow: visible;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.80rem;
+            font-weight: 700;
+            line-height: 1.38;
+            width: fit-content;
+            max-width: 100%;
+            flex: 0 1 auto;
+            white-space: normal;
+            overflow: visible;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            text-align: left;
+        }
+
+        .pill-purple {
+            background: rgba(168, 85, 247, 0.22);
+            color: #f3e8ff;
+            border: 1px solid rgba(192, 132, 252, 0.50);
+        }
+
+        .pill-gold {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(245, 158, 11, 0.16));
+            color: #fef08a;
+            border: 1px solid rgba(250, 204, 21, 0.58);
+        }
+
+        .pill-cyan {
+            background: rgba(34, 211, 238, 0.18);
+            color: #a5f3fc;
+            border: 1px solid rgba(34, 211, 238, 0.48);
+        }
+
+        .pill-emerald {
+            background: rgba(52, 211, 153, 0.18);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.48);
+        }
+
+        .pill-rose {
+            background: rgba(251, 113, 133, 0.20);
+            color: #fecdd3;
+            border: 1px solid rgba(251, 113, 133, 0.48);
+        }
+
+        /* =========================================================================
+           4. BUTTONS, TABS, CHIPS & LAYOUT GRIDS
+           ========================================================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.32;
+            text-align: center;
+            transition: transform 0.07s ease, filter 0.12s ease, border-color 0.12s ease;
+        }
+
+        .btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+        }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 0.83rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .btn-purple {
+            background: linear-gradient(145deg, #9333ea 0%, #6b21a8 100%);
+            color: #ffffff;
+            border-color: rgba(216, 180, 254, 0.50);
+            box-shadow: var(--shadow-btn-purple);
+        }
+
+        .btn-gold {
+            background: linear-gradient(145deg, #facc15 0%, #eab308 55%, #f59e0b 100%);
+            color: #140826;
+            border-color: rgba(254, 249, 195, 0.78);
+            box-shadow: var(--shadow-btn-gold);
+        }
+
+        .btn-cyan {
+            background: linear-gradient(145deg, #22d3ee 0%, #0891b2 100%);
+            color: #041622;
+            border-color: rgba(165, 243, 252, 0.68);
+            box-shadow: var(--shadow-btn-cyan);
+        }
+
+        .btn-ghost {
+            background: rgba(29, 16, 58, 0.96);
+            color: var(--text-main);
+            border-color: rgba(168, 85, 247, 0.45);
+            box-shadow: var(--shadow-btn-ghost);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--gold-main);
+        }
+
+        .btn-danger {
+            background: linear-gradient(145deg, #e11d48 0%, #9f1239 100%);
+            color: #ffffff;
+            border-color: rgba(254, 205, 211, 0.48);
+            box-shadow: 0 4px 0 #680b25, 0 10px 18px rgba(225, 29, 72, 0.3);
+        }
+
+        .row-between {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .row-gap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .grid-2, .grid-3 {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+            width: 100%;
+        }
+
+        @media (min-width: 720px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1080px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .hero-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+            align-items: center;
+            width: 100%;
+        }
+
+        @media (min-width: 980px) {
+            .hero-split {
+                grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
+            }
+        }
+
+        .hero-3d-art {
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(250, 204, 21, 0.36);
+            background: radial-gradient(circle at 50% 35%, rgba(168, 85, 247, 0.28), rgba(10, 5, 22, 0.98) 74%);
+            padding: 12px;
+            box-shadow: 0 18px 36px rgba(2, 1, 8, 0.84), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 1px solid rgba(168, 85, 247, 0.26);
+        }
+
+        .tab-btn {
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(168, 85, 247, 0.38);
+            background: rgba(21, 11, 43, 0.95);
+            color: var(--text-soft);
+            font-size: 0.87rem;
+            font-weight: 700;
+            box-shadow: 0 3px 0 rgba(8, 4, 18, 0.88);
+        }
+
+        .tab-btn:hover {
+            color: #ffffff;
+            border-color: var(--border-bright);
+        }
+
+        .tab-btn.is-active {
+            background: linear-gradient(145deg, #a855f7 0%, #7e22ce 100%);
+            color: #ffffff;
+            border-color: var(--gold-main);
+            box-shadow: 0 3px 0 #4c1d95, 0 8px 18px rgba(168, 85, 247, 0.40);
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .chip-btn {
+            padding: 8px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(168, 85, 247, 0.42);
+            background: rgba(21, 11, 42, 0.95);
+            color: var(--text-soft);
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 2px 0 rgba(8, 4, 18, 0.85);
+        }
+
+        .chip-btn:hover {
+            border-color: var(--gold-main);
+            color: #ffffff;
+        }
+
+        .chip-btn.is-active {
+            background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+            color: #140826;
+            border-color: #fef9c3;
+            box-shadow: 0 2px 0 #92400e;
+        }
+
+        /* =========================================================================
+           5. RANKS, KNOWLEDGE CARDS, QUIZ, FLASHCARDS, AI & CANVAS
+           ========================================================================= */
+        .rank-box {
+            background: linear-gradient(135deg, rgba(38, 18, 74, 0.96), rgba(14, 7, 30, 0.99));
+            border: 1px solid rgba(250, 204, 21, 0.48);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .xp-track {
+            width: 100%;
+            height: 11px;
+            border-radius: var(--radius-pill);
+            background: rgba(7, 3, 16, 0.94);
+            border: 1px solid rgba(168, 85, 247, 0.38);
+            overflow: hidden;
+        }
+
+        .xp-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(90deg, #a855f7 0%, #22d3ee 55%, #facc15 100%);
+            transition: width 0.2s ease;
+        }
+
+        .input-3d, .select-3d, .textarea-3d {
+            width: 100%;
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            border-radius: var(--radius-md);
+            padding: 11px 14px;
+            font-family: inherit;
+            font-size: 0.93rem;
+            outline: none;
+        }
+
+        .input-3d:focus, .select-3d:focus, .textarea-3d:focus {
+            border-color: var(--gold-main);
+            box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.16);
+        }
+
+        .textarea-3d {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .k-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+            width: 100%;
+        }
+
+        @media (min-width: 720px) {
+            .k-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1140px) {
+            .k-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .k-card {
+            background: linear-gradient(165deg, rgba(25, 13, 50, 0.96) 0%, rgba(12, 6, 25, 0.99) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.36);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 10px 24px rgba(2, 1, 8, 0.74), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .k-card:hover {
+            border-color: rgba(250, 204, 21, 0.56);
+        }
+
+        .k-subtag {
+            font-size: 0.83rem;
+            color: #f9a8d4;
+            background: rgba(131, 24, 67, 0.24);
+            border: 1px solid rgba(244, 114, 182, 0.32);
+            border-radius: var(--radius-sm);
+            padding: 7px 10px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 12px 15px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(168, 85, 247, 0.42);
+            background: rgba(22, 11, 44, 0.95);
+            color: var(--text-main);
+            font-size: 0.93rem;
+            font-weight: 600;
+            box-shadow: 0 3px 0 rgba(8, 4, 18, 0.88);
+        }
+
+        .option-btn.is-correct {
+            border-color: var(--emerald-ok);
+            background: rgba(6, 78, 59, 0.58);
+            color: #d1fae5;
+        }
+
+        .option-btn.is-wrong {
+            border-color: var(--rose-err);
+            background: rgba(136, 19, 55, 0.54);
+            color: #ffe4e6;
+        }
+
+        .flash-stage {
+            perspective: 1100px;
+            width: 100%;
+        }
+
+        .flash-card {
+            min-height: 220px;
+            padding: 24px;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(155deg, rgba(48, 20, 96, 0.95) 0%, rgba(15, 7, 32, 0.99) 100%);
+            border: 1px solid rgba(250, 204, 21, 0.46);
+            box-shadow: 0 18px 36px rgba(2, 1, 8, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .flash-card.is-flipped {
+            border-color: var(--cyan-main);
+            background: linear-gradient(155deg, rgba(16, 44, 72, 0.95) 0%, rgba(15, 7, 32, 0.99) 100%);
+        }
+
+        .chat-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            background: rgba(8, 4, 16, 0.92);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+        }
+
+        .msg-item {
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.92rem;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            max-width: 92%;
+        }
+
+        .msg-user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #7e22ce, #581c87);
+            color: #ffffff;
+            border: 1px solid rgba(216, 180, 254, 0.42);
+        }
+
+        .msg-ai {
+            align-self: flex-start;
+            background: rgba(25, 13, 50, 0.96);
+            color: var(--text-main);
+            border: 1px solid rgba(250, 204, 21, 0.34);
+        }
+
+        .item-row {
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: rgba(10, 5, 22, 0.94);
+            border: 1px solid rgba(168, 85, 247, 0.26);
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .member-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            background: rgba(24, 12, 48, 0.95);
+            border: 1px solid rgba(250, 204, 21, 0.42);
+            color: #fef08a;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        .canvas-box {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1080 / 1350;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(250, 204, 21, 0.52);
+            background: #090512;
+            box-shadow: 0 18px 38px rgba(2, 1, 8, 0.88);
+            overflow: hidden;
+        }
+
+        .canvas-box canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* =========================================================================
+           6. NON-BLOCKING MODALS, ACTION BANNER & TOAST
+           ========================================================================= */
+        .pm-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 950;
+            display: none;
+            visibility: hidden;
+            pointer-events: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            background: rgba(3, 1, 10, 0.86);
+            backdrop-filter: blur(6px);
+        }
+
+        .pm-modal.is-open,
+        .pm-modal.open,
+        .pm-modal.active {
+            display: flex;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .pm-dialog {
+            width: 100%;
+            max-width: 920px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: linear-gradient(165deg, #1b0d38 0%, #0c051a 100%);
+            border: 1px solid rgba(250, 204, 21, 0.56);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            box-shadow: 0 26px 64px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            pointer-events: auto;
+            position: relative;
+            z-index: 960;
+        }
+
+        .pm-dialog-sm {
+            max-width: 440px;
+        }
+
+        .action-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 13px;
+            border-radius: var(--radius-md);
+            background: rgba(10, 5, 22, 0.96);
+            border: 1px solid rgba(34, 211, 238, 0.36);
+            font-size: 0.82rem;
+            color: #a5f3fc;
+        }
+
+        .pm-toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            z-index: 1400;
+            background: linear-gradient(135deg, #2e1065, #14072c);
+            color: #fef08a;
+            border: 1px solid rgba(250, 204, 21, 0.68);
+            border-radius: var(--radius-pill);
+            padding: 10px 18px;
+            font-size: 0.87rem;
+            font-weight: 700;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.82);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.14s ease, transform 0.14s ease;
+            max-width: 92vw;
+            text-align: center;
+        }
+
+        .pm-toast.is-visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="pm-container">
+        <!-- =====================================================================
+             TOP BAR: ROLES (NO PIN NUMBERS SHOWN), STATUS, BANNER & PORTALS
+             ===================================================================== -->
+        <section class="glass-3d" aria-label="แถบสถานะและเมนูบทบาท">
+            <div class="row-between" style="margin-bottom:10px;">
+                <div class="row-gap">
+                    <span class="pill pill-gold">PURPLE MIND 3D (2026)</span>
+                    <span id="topRoleRankBadge" class="pill pill-purple">ผู้ใช้งานทั่วไป • Lv.1 • ผู้สำรวจเริ่มต้น</span>
+                    <span id="topVisitorBadge" class="pill pill-cyan">ผู้เข้าชม: 1</span>
+                    <span id="topStatusBadge" class="pill pill-emerald">สถานะระบบ: ปกติ</span>
+                </div>
+            </div>
+
+            <div class="action-banner" style="margin-bottom:12px;">
+                <span id="liveActionBanner">พร้อมใช้งาน • แตะหรือคลิกปุ่มบทบาท แท็บ หมวดหมู่ หรือคำสั่งได้ทันที</span>
+                <span id="liveTapBadge">คำสั่งที่ทำงาน: 0</span>
+            </div>
+
+            <div id="announcementBanner" class="sub-3d hidden" style="margin-bottom:12px;border-color:rgba(250,204,21,0.58);">
+                <div class="row-gap">
+                    <span class="pill pill-gold">📢 ประกาศระบบ</span>
+                    <span id="announcementText" class="p-soft" style="font-weight:700;"></span>
+                </div>
+            </div>
+
+            <div class="row-gap">
+                <button type="button" id="btnRoleOwner" class="btn btn-gold" data-role="owner" data-action="open-role-gate" onclick="window.pmOpenRoleGate('owner')">👑 ผู้บริหารสูงสุด</button>
+                <button type="button" id="btnRoleAssistant" class="btn btn-cyan" data-role="assistant" data-action="open-role-gate" onclick="window.pmOpenRoleGate('assistant')">🤝 ผู้ช่วยผู้บริหาร</button>
+                <button type="button" id="btnRoleAdmin" class="btn btn-purple" data-role="admin" data-action="open-role-gate" onclick="window.pmOpenRoleGate('admin')">🔐 แอดมิน</button>
+                <button type="button" id="btnRoleOfficer" class="btn btn-ghost" data-role="officer" data-action="open-role-gate" onclick="window.pmOpenRoleGate('officer')">📋 เจ้าหน้าที่ธุรการ</button>
+                <button type="button" class="btn btn-ghost" data-tab="recruit" data-action="switch-tab" onclick="window.pmOpenTab('recruit')">📣 สมัครทีมงาน</button>
+                <button type="button" class="btn btn-ghost" data-tab="support" data-action="switch-tab" onclick="window.pmOpenTab('support')">🛠️ แจ้งบัค</button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HERO HEADER, 3D VECTOR CORE, RANK/XP STRIP & NAVIGATION TABS
+             ===================================================================== -->
+        <header class="glass-3d glass-gold">
+            <div class="hero-split">
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="row-gap">
+                        <span class="pill pill-purple">PURPLE MIND 3D (2026 EDITION)</span>
+                        <span class="pill pill-gold">62 หัวข้อ • คำราชาศัพท์ • กฎหมายและมาตรา • ไอที • วิทยาศาสตร์ • จิตวิทยา • คณิตศาสตร์</span>
+                    </div>
+                    <h1 class="h1-hero">PURPLE MIND 3D</h1>
+                    <p class="p-soft">
+                        ศูนย์กลางองค์ความรู้ ระบบยศและเลเวลครบทุกบทบาทและสมาชิก ควิซ 60s Blitz แฟลชการ์ด 3D ผู้ช่วย Gemini AI
+                        และระบบสร้างเอกสารทางการขนาด 1080×1350 PNG ภายในเมนูและพื้นที่ปฏิบัติการของแต่ละบทบาท
+                    </p>
+
+                    <div id="heroRankStrip" class="rank-box"></div>
+
+                    <div class="row-gap">
+                        <button type="button" class="btn btn-purple" data-tab="knowledge" data-action="switch-tab" onclick="window.pmOpenTab('knowledge')">📚 คลังความรู้</button>
+                        <button type="button" class="btn btn-cyan" data-tab="quiz" data-action="switch-tab" onclick="window.pmOpenTab('quiz')">⚡ ควิซ &amp; แฟลชการ์ด</button>
+                        <button type="button" class="btn btn-ghost" data-tab="ai" data-action="switch-tab" onclick="window.pmOpenTab('ai')">✨ แชท Gemini AI</button>
+                        <button type="button" class="btn btn-ghost" data-action="start-blitz" onclick="window.pmStartBlitz()">⏱️ 60s Blitz</button>
+                    </div>
+                </div>
+
+                <div class="hero-3d-art" aria-hidden="true">
+                    <svg viewBox="0 0 380 235" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="pmGradViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#c084fc" />
+                                <stop offset="50%" stop-color="#7e22ce" />
+                                <stop offset="100%" stop-color="#3b0764" />
+                            </linearGradient>
+                            <linearGradient id="pmGradGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fef08a" />
+                                <stop offset="50%" stop-color="#facc15" />
+                                <stop offset="100%" stop-color="#f59e0b" />
+                            </linearGradient>
+                            <radialGradient id="pmAura" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#facc15" stop-opacity="0.45" />
+                                <stop offset="60%" stop-color="#a855f7" stop-opacity="0.22" />
+                                <stop offset="100%" stop-color="#090512" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <rect x="6" y="6" width="368" height="223" rx="20" fill="#0b0518" stroke="rgba(250,204,21,0.35)" stroke-width="1.5" />
+                        <ellipse cx="265" cy="116" rx="95" ry="76" fill="url(#pmAura)" />
+                        <g stroke="rgba(168,85,247,0.22)" stroke-width="1">
+                            <line x1="18" y1="195" x2="362" y2="195" />
+                            <line x1="34" y1="178" x2="346" y2="178" />
+                            <line x1="54" y1="162" x2="326" y2="162" />
+                            <line x1="190" y1="154" x2="40" y2="215" />
+                            <line x1="190" y1="154" x2="115" y2="215" />
+                            <line x1="190" y1="154" x2="190" y2="215" />
+                            <line x1="190" y1="154" x2="265" y2="215" />
+                            <line x1="190" y1="154" x2="340" y2="215" />
+                        </g>
+                        <ellipse cx="265" cy="114" rx="70" ry="26" transform="rotate(-16 265 114)" fill="none" stroke="url(#pmGradGold)" stroke-width="1.8" stroke-dasharray="6 4" />
+                        <polygon points="265,56 314,84 314,142 265,170 216,142 216,84" fill="rgba(88,28,135,0.46)" stroke="#c084fc" stroke-width="2" />
+                        <line x1="265" y1="56" x2="265" y2="170" stroke="#facc15" stroke-width="1.6" />
+                        <line x1="216" y1="84" x2="314" y2="142" stroke="#22d3ee" stroke-width="1.6" />
+                        <line x1="314" y1="84" x2="216" y2="142" stroke="#e9d5ff" stroke-width="1.6" />
+                        <circle cx="265" cy="114" r="11" fill="url(#pmGradGold)" />
+                        <circle cx="265" cy="56" r="5" fill="#facc15" />
+                        <circle cx="314" cy="84" r="5" fill="#22d3ee" />
+                        <circle cx="314" cy="142" r="5" fill="#c084fc" />
+                        <circle cx="216" cy="142" r="5" fill="#facc15" />
+                        <circle cx="216" cy="84" r="5" fill="#22d3ee" />
+                        <rect x="22" y="24" width="134" height="24" rx="12" fill="rgba(34,211,238,0.16)" stroke="rgba(34,211,238,0.55)" />
+                        <text x="89" y="40" text-anchor="middle" fill="#a5f3fc" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">3D GLASS CORE</text>
+                        <text x="22" y="82" fill="#ffffff" font-size="24" font-weight="800" font-family="Inter, sans-serif">PURPLE</text>
+                        <text x="22" y="110" fill="url(#pmGradGold)" font-size="24" font-weight="800" font-family="Inter, sans-serif">MIND 3D</text>
+                        <text x="22" y="136" fill="#d8b4fe" font-size="10.5" font-weight="700" font-family="Noto Sans Thai, sans-serif">คลังความรู้ 62 หัวข้อ • ยศ Lv.1–10</text>
+                        <rect x="22" y="150" width="158" height="32" rx="10" fill="url(#pmGradViolet)" stroke="rgba(216,180,254,0.48)" />
+                        <text x="101" y="170" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Noto Sans Thai, sans-serif">เอกสาร 1080×1350 PNG</text>
+                    </svg>
+                </div>
+            </div>
+
+            <nav class="nav-bar" aria-label="แถบนำทางหลัก">
+                <button type="button" class="tab-btn is-active" data-tab="knowledge" data-action="switch-tab" onclick="window.pmOpenTab('knowledge')">📚 คลังความรู้</button>
+                <button type="button" class="tab-btn" data-tab="quiz" data-action="switch-tab" onclick="window.pmOpenTab('quiz')">⚡ ควิซ &amp; แฟลชการ์ด</button>
+                <button type="button" class="tab-btn" data-tab="ai" data-action="switch-tab" onclick="window.pmOpenTab('ai')">✨ แชท Gemini AI</button>
+                <button type="button" class="tab-btn" data-tab="recruit" data-action="switch-tab" onclick="window.pmOpenTab('recruit')">📣 สมัครทีมงาน</button>
+                <button type="button" class="tab-btn" data-tab="support" data-action="switch-tab" onclick="window.pmOpenTab('support')">🛠️ แจ้งบัค</button>
+                <button type="button" id="activeRoleTabBtn" class="tab-btn hidden" data-tab="workspace" data-action="switch-tab" onclick="window.pmOpenTab('workspace')">🧭 พื้นที่ปฏิบัติการ</button>
+            </nav>
+        </header>
+
+        <!-- =====================================================================
+             DAILY INSIGHT SPOTLIGHT
+             ===================================================================== -->
+        <section class="glass-3d" aria-label="เกร็ดความรู้ประจำวัน">
+            <div class="row-between" style="margin-bottom:10px;">
+                <div class="row-gap">
+                    <span class="pill pill-gold">DAILY INSIGHT</span>
+                    <h2 class="h3-card">เกร็ดความรู้ประจำวัน</h2>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="random-insight" onclick="window.pmRandomInsight()">🎲 สุ่มหัวข้อใหม่</button>
+            </div>
+            <div id="dailyInsightCard" class="sub-3d"></div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 1: KNOWLEDGE BANK (62 ENTRIES + FILTER CHIPS + LIVE SEARCH)
+             ===================================================================== -->
+        <section id="tab-knowledge" class="glass-3d" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="row-between">
+                <div>
+                    <div class="row-gap" style="margin-bottom:4px;">
+                        <h2 class="h2-sec">📚 คลังความรู้ &amp; ถาม-ตอบ</h2>
+                        <span id="knowledgeCountPill" class="pill pill-purple">62 / 62 หัวข้อ</span>
+                    </div>
+                    <p class="p-muted">ครอบคลุมคำราชาศัพท์ (22) กฎหมายและมาตรา (8) ไอที (8) วิทยาศาสตร์ (8) จิตวิทยา (8) และคณิตศาสตร์ (8)</p>
+                </div>
+            </div>
+
+            <div class="chip-row" role="group" aria-label="ตัวกรองหมวดหมู่ความรู้">
+                <button type="button" class="chip-btn is-active" data-kfilter="ALL" data-action="filter-knowledge" onclick="window.pmFilterCategory('ALL')">ทั้งหมด (62)</button>
+                <button type="button" class="chip-btn" data-kfilter="คำราชาศัพท์" data-action="filter-knowledge" onclick="window.pmFilterCategory('คำราชาศัพท์')">คำราชาศัพท์ (22)</button>
+                <button type="button" class="chip-btn" data-kfilter="กฎหมายและมาตรา" data-action="filter-knowledge" onclick="window.pmFilterCategory('กฎหมายและมาตรา')">กฎหมายและมาตรา (8)</button>
+                <button type="button" class="chip-btn" data-kfilter="ไอที" data-action="filter-knowledge" onclick="window.pmFilterCategory('ไอที')">ไอที (8)</button>
+                <button type="button" class="chip-btn" data-kfilter="วิทยาศาสตร์" data-action="filter-knowledge" onclick="window.pmFilterCategory('วิทยาศาสตร์')">วิทยาศาสตร์ (8)</button>
+                <button type="button" class="chip-btn" data-kfilter="จิตวิทยา" data-action="filter-knowledge" onclick="window.pmFilterCategory('จิตวิทยา')">จิตวิทยา (8)</button>
+                <button type="button" class="chip-btn" data-kfilter="คณิตศาสตร์" data-action="filter-knowledge" onclick="window.pmFilterCategory('คณิตศาสตร์')">คณิตศาสตร์ (8)</button>
+            </div>
+
+            <input id="knowledgeSearchInput" type="search" class="input-3d" placeholder="ค้นหาคำราชาศัพท์ มาตรา กฎหมาย ไอที วิทยาศาสตร์ จิตวิทยา หรือคณิตศาสตร์..." aria-label="ค้นหาคลังความรู้" />
+
+            <div id="knowledgeGrid" class="k-grid"></div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: QUIZ (NORMAL & 60s BLITZ) + 3D FLASHCARDS & SCENARIOS
+             ===================================================================== -->
+        <section id="tab-quiz" class="glass-3d hidden" style="display:flex;flex-direction:column;gap:20px;">
+            <div class="sub-3d" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="row-between">
+                    <div>
+                        <h2 class="h2-sec">⚡ ควิซทดสอบความรู้ &amp; 60s Blitz</h2>
+                        <p class="p-muted">ตอบคำถามรับ XP อัปเลเวล Lv.1–Lv.10 และปลดล็อกยศใหม่</p>
+                    </div>
+                    <div class="row-gap">
+                        <span id="quizScorePill" class="pill pill-gold">คะแนน: 0</span>
+                        <span id="quizTimerPill" class="pill pill-cyan">โหมดปกติ</span>
+                        <button type="button" class="btn btn-cyan btn-sm" data-action="start-blitz" onclick="window.pmStartBlitz()">⚡ เริ่ม 60s Blitz</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-action="next-quiz" onclick="window.pmNextQuiz()">คำถามถัดไป</button>
+                    </div>
+                </div>
+
+                <div class="row-between">
+                    <span id="quizCatPill" class="pill pill-purple">หมวดหมู่</span>
+                    <span id="quizIndexText" class="p-muted">ข้อที่ 1</span>
+                </div>
+                <div id="quizQuestionText" class="h3-card" style="font-size:1.1rem;"></div>
+                <div id="quizOptionsBox" style="display:flex;flex-direction:column;gap:9px;"></div>
+                <div id="quizFeedbackBox" class="sub-3d hidden"></div>
+            </div>
+
+            <div class="sub-3d" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="row-between">
+                    <div>
+                        <h2 class="h2-sec">🃏 แฟลชการ์ด 3D &amp; สถานการณ์</h2>
+                        <p class="p-muted">พลิกการ์ด 3D เพื่อทบทวนคำราชาศัพท์ กฎหมาย ไอที วิทยาศาสตร์ จิตวิทยา และคณิตศาสตร์</p>
+                    </div>
+                    <div class="row-gap">
+                        <span id="flashCounterPill" class="pill pill-purple">การ์ด 1 / 12</span>
+                        <button type="button" class="btn btn-ghost btn-sm" data-action="prev-flash" onclick="window.pmPrevFlash()">◀ ก่อนหน้า</button>
+                        <button type="button" class="btn btn-purple btn-sm" data-action="flip-flash" onclick="window.pmFlipFlash()">🔄 พลิกการ์ด</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-action="next-flash" onclick="window.pmNextFlash()">ถัดไป ▶</button>
+                    </div>
+                </div>
+
+                <div class="flash-stage">
+                    <div id="flashCardBox" class="flash-card"></div>
+                </div>
+
+                <div class="row-gap">
+                    <button type="button" class="btn btn-gold btn-sm" data-action="flash-xp" onclick="window.pmGrantFlashXp()">+25 XP ทบทวนสำเร็จ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: GEMINI AI ASSISTANT
+             ===================================================================== -->
+        <section id="tab-ai" class="glass-3d hidden" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="row-between">
+                <div>
+                    <h2 class="h2-sec">✨ แชท Gemini AI ผู้ช่วยคลังความรู้และร่างเอกสาร</h2>
+                    <p class="p-muted">ค้นหาข้อมูลจากคลัง 62 หัวข้อ อธิบายคำราชาศัพท์ กฎหมาย ไอที วิทย์ จิตวิทยา คณิตศาสตร์ หรือร่างข้อความราชการ</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="clear-ai" onclick="window.pmClearAi()">ล้างแชท</button>
+            </div>
+
+            <div class="chip-row">
+                <button type="button" class="chip-btn" data-action="ai-prompt" data-prompt="สรุปคำราชาศัพท์หมวดพระอวัยวะ" onclick="window.pmAskAiQuick('สรุปคำราชาศัพท์หมวดพระอวัยวะ')">คำราชาศัพท์พระอวัยวะ</button>
+                <button type="button" class="chip-btn" data-action="ai-prompt" data-prompt="อธิบายมาตรา 288 และมาตรา 334" onclick="window.pmAskAiQuick('อธิบายมาตรา 288 และมาตรา 334')">มาตรา 288 &amp; 334</button>
+                <button type="button" class="chip-btn" data-action="ai-prompt" data-prompt="อธิบาย Binary Search และ Big-O" onclick="window.pmAskAiQuick('อธิบาย Binary Search และ Big-O')">Binary Search &amp; Big-O</button>
+                <button type="button" class="chip-btn" data-action="ai-prompt" data-prompt="ร่างข้อความหนังสือราชการนำส่งเอกสาร" onclick="window.pmAskAiQuick('ร่างข้อความหนังสือราชการนำส่งเอกสาร')">ร่างหนังสือราชการ</button>
+            </div>
+
+            <div id="aiChatBox" class="chat-box"></div>
+
+            <form id="aiChatForm" class="row-gap">
+                <input id="aiChatInput" type="text" class="input-3d" style="flex:1;min-width:210px;" placeholder="พิมพ์คำถาม เช่น เสวย, มาตรา 420, Confirmation Bias, หรือร่างบันทึกข้อความ..." required />
+                <button type="submit" class="btn btn-gold">ส่งคำถาม</button>
+            </form>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: RECRUITMENT PORTAL
+             ===================================================================== -->
+        <section id="tab-recruit" class="glass-3d hidden" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="row-between">
+                <div>
+                    <h2 class="h2-sec">📣 สมัครแอดมิน / เจ้าหน้าที่ธุรการ</h2>
+                    <p class="p-muted">ส่งใบสมัครเข้าร่วมทีมดูแลระบบ คลังความรู้ และงานเอกสารของ PURPLE MIND 3D</p>
+                </div>
+                <div class="row-gap">
+                    <span id="recruitAdminPill" class="pill pill-emerald">แอดมิน: เปิดรับสมัคร</span>
+                    <span id="recruitOfficerPill" class="pill pill-emerald">เจ้าหน้าที่ธุรการ: เปิดรับสมัคร</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <form id="recruitForm" class="sub-3d" style="display:flex;flex-direction:column;gap:10px;">
+                    <div class="h3-card">กรอกใบสมัครเข้าร่วมทีม</div>
+                    <input id="appNameInput" type="text" class="input-3d" placeholder="ชื่อ-นามสกุล หรือชื่อผู้สมัคร" required />
+                    <select id="appRoleSelect" class="select-3d">
+                        <option value="แอดมิน">ตำแหน่ง: แอดมิน</option>
+                        <option value="เจ้าหน้าที่ธุรการ">ตำแหน่ง: เจ้าหน้าที่ธุรการ</option>
+                    </select>
+                    <input id="appContactInput" type="text" class="input-3d" placeholder="ช่องทางติดต่อ (Line / Discord / อีเมล)" required />
+                    <textarea id="appNoteInput" class="textarea-3d" placeholder="ประสบการณ์ ความถนัด หรือเหตุผลที่สมัคร..." required></textarea>
+                    <button type="submit" class="btn btn-purple">ส่งใบสมัคร</button>
+                </form>
+
+                <div class="sub-3d" style="display:flex;flex-direction:column;gap:10px;">
+                    <div class="h3-card">ตรวจสอบสถานะใบสมัคร</div>
+                    <input id="appSearchInput" type="search" class="input-3d" placeholder="พิมพ์ชื่อผู้สมัครเพื่อตรวจสอบสถานะ..." />
+                    <div id="publicAppList" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: BUG REPORT & SUPPORT INBOX
+             ===================================================================== -->
+        <section id="tab-support" class="glass-3d hidden" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="row-between">
+                <div>
+                    <h2 class="h2-sec">🛠️ แจ้งบัค / ติดต่อเจ้าหน้าที่</h2>
+                    <p class="p-muted">แจ้งปัญหาการใช้งาน ข้อเสนอแนะ หรือติดต่อทีมงาน PURPLE MIND 3D</p>
+                </div>
+                <span class="pill pill-cyan">SUPPORT DESK</span>
+            </div>
+
+            <div class="grid-2">
+                <form id="bugForm" class="sub-3d" style="display:flex;flex-direction:column;gap:10px;">
+                    <div class="h3-card">แบบฟอร์มแจ้งบัค / ติดต่อเจ้าหน้าที่</div>
+                    <input id="bugSenderInput" type="text" class="input-3d" placeholder="ชื่อผู้แจ้ง" required />
+                    <select id="bugCatSelect" class="select-3d">
+                        <option value="บัคหน้าเว็บ / การกดปุ่ม">บัคหน้าเว็บ / การกดปุ่ม</option>
+                        <option value="คลังความรู้ / คำราชาศัพท์ / มาตรา">คลังความรู้ / คำราชาศัพท์ / มาตรา</option>
+                        <option value="ระบบยศและเลเวล / ควิซ / แฟลชการ์ด">ระบบยศและเลเวล / ควิซ / แฟลชการ์ด</option>
+                        <option value="เอกสาร 1080×1350 / งานธุรการ">เอกสาร 1080×1350 / งานธุรการ</option>
+                    </select>
+                    <textarea id="bugMsgInput" class="textarea-3d" placeholder="รายละเอียดปัญหาหรือข้อความติดต่อ..." required></textarea>
+                    <button type="submit" class="btn btn-gold">ส่งเรื่องถึงเจ้าหน้าที่</button>
+                </form>
+
+                <div class="sub-3d" style="display:flex;flex-direction:column;gap:8px;">
+                    <div class="h3-card">รายการแจ้งเรื่องล่าสุด</div>
+                    <div id="publicBugList" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 6: ROLE WORKSPACE (WHEN AUTHENTICATED)
+             ===================================================================== -->
+        <section id="tab-workspace" class="glass-3d hidden" style="display:flex;flex-direction:column;gap:16px;">
+            <div id="roleWorkspaceBody"></div>
+        </section>
+    </div>
+
+    <!-- =========================================================================
+         MODAL 1: KNOWLEDGE DETAIL & Q&A
+         ========================================================================= -->
+    <div id="kDetailModal" class="pm-modal" role="dialog" aria-modal="true" aria-labelledby="kModalTitle">
+        <div class="pm-dialog" style="max-width:640px;">
+            <div class="row-between">
+                <div class="row-gap">
+                    <span id="kModalCat" class="pill pill-purple">หมวดหมู่</span>
+                    <span id="kModalCode" class="pill pill-gold">K01</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal" data-modal="kDetailModal" onclick="window.pmCloseModal('kDetailModal')">✕ ปิด</button>
+            </div>
+            <h2 id="kModalTitle" class="h2-sec"></h2>
+            <div id="kModalMeta" class="k-subtag"></div>
+            <p id="kModalBody" class="p-soft" style="font-size:1rem;line-height:1.72;"></p>
+            <div class="row-gap" style="padding-top:8px;border-top:1px solid rgba(168,85,247,0.22);">
+                <button type="button" class="btn btn-purple btn-sm" data-action="detail-to-ai" onclick="window.pmAskDetailAi()">✨ ถาม Gemini AI เพิ่มเติม</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal" data-modal="kDetailModal" onclick="window.pmCloseModal('kDetailModal')">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MODAL 2: ROLE PIN GATE
+         ========================================================================= -->
+    <div id="rolePinModal" class="pm-modal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+        <div class="pm-dialog pm-dialog-sm">
+            <div class="row-between">
+                <h2 id="pinModalTitle" class="h3-card">🔐 ยืนยันรหัสเข้าสู่บทบาท</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal" data-modal="rolePinModal" onclick="window.pmCloseModal('rolePinModal')">✕</button>
+            </div>
+            <p id="pinModalDesc" class="p-muted">กรอกรหัส PIN เพื่อเข้าสู่เมนูและพื้นที่ปฏิบัติการของบทบาท</p>
+            <form id="rolePinForm" style="display:flex;flex-direction:column;gap:10px;">
+                <input id="rolePinInput" type="password" inputmode="numeric" maxlength="12" class="input-3d" placeholder="กรอกรหัส PIN" required />
+                <div class="row-gap">
+                    <button type="submit" class="btn btn-gold">ยืนยันรหัส</button>
+                    <button type="button" class="btn btn-ghost" data-action="close-modal" data-modal="rolePinModal" onclick="window.pmCloseModal('rolePinModal')">ยกเลิก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MODAL 3: ROLE COMMAND MENU
+         ========================================================================= -->
+    <div id="roleMenuModal" class="pm-modal" role="dialog" aria-modal="true" aria-labelledby="roleMenuTitle">
+        <div class="pm-dialog">
+            <div class="row-between">
+                <div>
+                    <span id="roleMenuBadge" class="pill pill-gold">COMMAND MENU</span>
+                    <h2 id="roleMenuTitle" class="h2-sec" style="margin-top:4px;">เมนูคำสั่งบทบาท</h2>
+                </div>
+                <div class="row-gap">
+                    <button type="button" class="btn btn-cyan btn-sm" data-action="open-ws-tab" onclick="window.pmOpenWorkspaceTab()">เปิดหน้า Workspace</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-action="logout-role" onclick="window.pmLogoutRole()">ออกจากสิทธิ์</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal" data-modal="roleMenuModal" onclick="window.pmCloseModal('roleMenuModal')">✕ ปิด</button>
+                </div>
+            </div>
+            <div id="roleMenuBody" style="display:flex;flex-direction:column;gap:14px;"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MODAL 4: 1080×1350 CANVAS PNG DOCUMENT EXPORTER
+         ========================================================================= -->
+    <div id="docModal" class="pm-modal" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+        <div class="pm-dialog" style="max-width:980px;">
+            <div class="row-between">
+                <div>
+                    <span class="pill pill-gold">1080×1350 PNG DOCUMENT GENERATOR</span>
+                    <h2 id="docModalTitle" class="h2-sec" style="margin-top:4px;">🖼️ สร้างเอกสารทางการและส่งออก PNG (1080×1350)</h2>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="close-modal" data-modal="docModal" onclick="window.pmCloseModal('docModal')">✕ ปิด</button>
+            </div>
+
+            <div class="row-gap">
+                <button type="button" class="btn btn-purple btn-sm" data-action="doc-tpl" data-tpl="official" onclick="window.pmApplyDocTemplate('official')">📜 หนังสือราชการ</button>
+                <button type="button" class="btn btn-cyan btn-sm" data-action="doc-tpl" data-tpl="memo" onclick="window.pmApplyDocTemplate('memo')">📝 บันทึกข้อความ</button>
+                <button type="button" class="btn btn-gold btn-sm" data-action="doc-tpl" data-tpl="certificate" onclick="window.pmApplyDocTemplate('certificate')">🏅 ใบรับรอง</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="doc-tpl" data-tpl="summary" onclick="window.pmApplyDocTemplate('summary')">📊 สรุปผลราชการ</button>
+            </div>
+
+            <div class="grid-2" style="align-items:start;">
+                <div style="display:flex;flex-direction:column;gap:9px;">
+                    <div class="grid-2">
+                        <div>
+                            <label class="p-muted" style="display:block;margin-bottom:3px;">หัวเอกสาร / ประเภท</label>
+                            <input id="docHeaderInput" type="text" class="input-3d" />
+                        </div>
+                        <div>
+                            <label class="p-muted" style="display:block;margin-bottom:3px;">เลขที่อ้างอิง</label>
+                            <input id="docRefInput" type="text" class="input-3d" />
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div>
+                            <label class="p-muted" style="display:block;margin-bottom:3px;">เรื่อง</label>
+                            <input id="docSubjectInput" type="text" class="input-3d" />
+                        </div>
+                        <div>
+                            <label class="p-muted" style="display:block;margin-bottom:3px;">เรียน / ผู้รับ</label>
+                            <input id="docRecipientInput" type="text" class="input-3d" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="p-muted" style="display:block;margin-bottom:3px;">เนื้อหาเอกสาร</label>
+                        <textarea id="docBodyInput" class="textarea-3d" style="min-height:125px;"></textarea>
+                    </div>
+
+                    <div class="grid-3">
+                        <div>
+                            <label class="p-muted" style="display:block;margin-bottom:3px;">ชื่อผู้ลงนาม</label>
+                            <input id="docSignerNameInput" type="text" class="input-3d" />
+                        </div>
+                        <div>
+                            <label class="p-muted" style="display:block;margin-bottom:3px;">ตำแหน่งผู้ลงนาม</label>
+                            <input id="docSignerPosInput" type="text" class="input-3d" />
+                        </div>
+                        <div>
+                            <label class="p-muted" style="display:block;margin-bottom:3px;">โทนสีกรอบ</label>
+                            <select id="docAccentSelect" class="select-3d">
+                                <option value="gold">Royal Gold (ทอง-ม่วง)</option>
+                                <option value="cyan">Cyber Cyan (ฟ้า-ม่วง)</option>
+                                <option value="purple">Neon Violet (ม่วงเข้ม)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row-gap" style="padding-top:4px;">
+                        <button type="button" class="btn btn-purple btn-sm" data-action="doc-preview" onclick="window.pmRenderDocCanvas()">🔄 อัปเดตตัวอย่าง</button>
+                        <button type="button" class="btn btn-gold btn-sm" data-action="doc-export" onclick="window.pmExportPng()">⬇️ ดาวน์โหลด PNG (1080×1350)</button>
+                    </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                    <span class="p-muted">ตัวอย่างเอกสารขนาด 1080×1350 px</span>
+                    <div class="canvas-box">
+                        <canvas id="docCanvas" width="1080" height="1350"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pmToast" class="pm-toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =========================================================================
+            // 1. ROLES, RANKS & LEVELS (Lv.1 - Lv.10)
+            // =========================================================================
+            const STORAGE_KEY = "PURPLE_MIND_3D_2026_PORTAL_V2";
+            const ROLES = ["guest", "officer", "admin", "assistant", "owner"];
+            const ROLE_WEIGHT = { guest: 0, officer: 1, admin: 2, assistant: 3, owner: 4 };
+
+            const ROLE_INFO = {
+                owner: { label: "ผู้บริหารสูงสุด", icon: "👑", pin: "9999", baseXp: 3150, defaultTitle: "ผู้บริหารสูงสุด" },
+                assistant: { label: "ผู้ช่วยผู้บริหาร", icon: "🤝", pin: "7777", baseXp: 1450, defaultTitle: "ผู้ช่วยผู้บริหารสูงสุด" },
+                admin: { label: "แอดมิน", icon: "🔐", pin: "2468", baseXp: 760, defaultTitle: "แอดมินผู้ดูแลระบบ" },
+                officer: { label: "เจ้าหน้าที่ธุรการ", icon: "📋", pin: "1234", baseXp: 340, defaultTitle: "เจ้าหน้าที่ธุรการอาวุโส" },
+                guest: { label: "ผู้ใช้งานทั่วไป", icon: "👤", pin: "", baseXp: 50, defaultTitle: "" }
+            };
+
+            const RANK_LEVELS = [
+                { level: 1, minXp: 0, title: "ผู้สำรวจเริ่มต้น", perk: "เข้าถึงคลังความรู้ 62 หัวข้อ ควิซ และแฟลชการ์ด" },
+                { level: 2, minXp: 120, title: "นักค้นคว้าข้อมูล", perk: "ปลดล็อกบันทึกความคืบหน้าและเกร็ดความรู้พิเศษ" },
+                { level: 3, minXp: 260, title: "ผู้เชี่ยวชาญคลังความรู้", perk: "เชี่ยวชาญคำราชาศัพท์ กฎหมายและมาตรา" },
+                { level: 4, minXp: 440, title: "นักวิเคราะห์ชั้นสูง", perk: "วิเคราะห์เชิงลึกและเตรียมพร้อมสายปฏิบัติการ" },
+                { level: 5, minXp: 680, title: "ผู้พิทักษ์องค์ความรู้", perk: "ยกระดับมาตรฐานข้อมูลและเอกสาร 1080×1350" },
+                { level: 6, minXp: 980, title: "จอมปราชญ์ข้อมูล", perk: "เชี่ยวชาญครบทั้ง 6 หมวดวิชาในระบบ" },
+                { level: 7, minXp: 1350, title: "แม่ทัพปฏิบัติการ", perk: "กำกับดูแลจังหวะงานข้อมูลและการประสานงาน" },
+                { level: 8, minXp: 1800, title: "อัครมหาเสนาบดี", perk: "ควบคุมคุณภาพระบบและการจัดการเอกสารขั้นสูง" },
+                { level: 9, minXp: 2350, title: "ราชันย์แห่งปัญญา", perk: "ยศเกียรติยศระดับสูงของ PURPLE MIND 3D" },
+                { level: 10, minXp: 3000, title: "จอมราชันย์ปัญญา", perk: "ระดับสูงสุดสมบูรณ์แบบแห่ง PURPLE MIND 3D" }
+            ];
+
+            // =========================================================================
+            // 2. FULL 62 THAI KNOWLEDGE ENTRIES
+            //    คำราชาศัพท์ (22) + กฎหมายและมาตรา (8) + ไอที (8) +
+            //    วิทยาศาสตร์ (8) + จิตวิทยา (8) + คณิตศาสตร์ (8) = 62
+            // =========================================================================
+            const KNOWLEDGE_DATA = [
+                { id: "K01", category: "คำราชาศัพท์", title: "เสด็จพระราชดำเนิน", meta: "หมวดกิริยา • ใช้กับพระมหากษัตริย์ สมเด็จพระบรมราชินีนาถ และพระบรมวงศ์ชั้นสูง", body: "หมายถึง ไป หรือ มา ใช้สำหรับพระมหากษัตริย์ สมเด็จพระบรมราชินีนาถ และพระบรมวงศ์ชั้นสูง หากใช้กับพระบรมวงศ์ทั่วไปใช้คำว่า 'เสด็จ'" },
+                { id: "K02", category: "คำราชาศัพท์", title: "ทรงพระเจริญ", meta: "หมวดถวายพระพร • ใช้ถวายพระพรชัยมงคล", body: "เป็นคำถวายพระพรชัยมงคล ขอให้ทรงมีพระชนมายุยิ่งยืนนานและทรงพระเกษมสำราญ ใช้ในโอกาสวันเฉลิมพระชนมพรรษาและพระราชพิธีสำคัญ" },
+                { id: "K03", category: "คำราชาศัพท์", title: "เสวย", meta: "หมวดพระกระยาหาร • หมายถึง กิน หรือ รับประทาน", body: "ใช้สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ หมายถึง กิน หรือ รับประทาน เช่น เสวยพระกระยาหารเช้า แตกต่างจาก 'ฉัน' ที่ใช้กับพระภิกษุสามเณร" },
+                { id: "K04", category: "คำราชาศัพท์", title: "บรรทม", meta: "หมวดการนอน • หมายถึง นอน", body: "ใช้สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ หมายถึง นอน ส่วน 'ตื่นนอน' ใช้ว่า 'ตื่นบรรทม' หรือ 'ทรงตื่นบรรทม' และ 'ที่นอน' ใช้ว่า 'พระแท่นบรรทม'" },
+                { id: "K05", category: "คำราชาศัพท์", title: "พระวรกาย", meta: "หมวดพระอวัยวะ • หมายถึง ร่างกาย หรือ ตัว", body: "ใช้แทนคำว่า ร่างกาย หรือ ตัว ของพระมหากษัตริย์และพระบรมวงศานุวงศ์ เช่น ทรงพระเกษมสำราญทั้งพระวรกาย" },
+                { id: "K06", category: "คำราชาศัพท์", title: "พระเนตร", meta: "หมวดพระอวัยวะ • หมายถึง ดวงตา", body: "ใช้แทนคำว่า ตา สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ กิริยา 'มอง' หรือ 'ดู' ใช้คำว่า 'ทอดพระเนตร'" },
+                { id: "K07", category: "คำราชาศัพท์", title: "พระกรรณ", meta: "หมวดพระอวัยวะ • หมายถึง หู", body: "ใช้แทนคำว่า หู สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ กิริยา 'ฟัง' ใช้ว่า 'ทรงสดับ' หรือ 'ทรงสดับพระกรรณ'" },
+                { id: "K08", category: "คำราชาศัพท์", title: "พระโอษฐ์", meta: "หมวดพระอวัยวะ • หมายถึง ปาก", body: "ใช้แทนคำว่า ปาก สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ เกี่ยวข้องกับการตรัสหรือมีพระราชดำรัส" },
+                { id: "K09", category: "คำราชาศัพท์", title: "พระหัตถ์", meta: "หมวดพระอวัยวะ • หมายถึง มือ", body: "ใช้แทนคำว่า มือ สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ เช่น ทรงลงพระปรมาภิไธยด้วยพระหัตถ์" },
+                { id: "K10", category: "คำราชาศัพท์", title: "พระบาท", meta: "หมวดพระอวัยวะ • หมายถึง เท้า", body: "ใช้แทนคำว่า เท้า สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ ส่วนคำว่า 'ฝ่าพระบาท' ใช้เป็นคำลงท้ายหรือคำยกย่อง" },
+                { id: "K11", category: "คำราชาศัพท์", title: "พระเกศา", meta: "หมวดพระอวัยวะ • หมายถึง ผม", body: "ใช้แทนคำว่า ผม สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ เช่น ทรงพระเกศาเรียบร้อย" },
+                { id: "K12", category: "คำราชาศัพท์", title: "พระราชดำรัส", meta: "หมวดการตรัส • คำพูดของพระมหากษัตริย์", body: "หมายถึง คำพูดหรือถ้อยแถลงของพระมหากษัตริย์ หากเป็นของพระบรมวงศ์ชั้นรองลงมาใช้คำว่า 'พระดำรัส'" },
+                { id: "K13", category: "คำราชาศัพท์", title: "กราบบังคมทูล", meta: "หมวดการกราบบังคมทูล • ใช้กับพระมหากษัตริย์และสมเด็จพระบรมราชินีนาถ", body: "หมายถึง พูดหรือรายงานเรื่องราวแก่พระมหากษัตริย์และสมเด็จพระบรมราชินีนาถ หากใช้กับพระบรมวงศ์ชั้นรองลงมาใช้คำว่า 'กราบทูล'" },
+                { id: "K14", category: "คำราชาศัพท์", title: "ทรงพระกรุณาโปรดเกล้าโปรดกระหม่อม", meta: "หมวดพระมหากรุณาธิคุณ • ใช้กับพระมหากษัตริย์", body: "หมายถึง ทรงเมตตาและมีพระบรมราชานุญาตหรือสั่งการด้วยพระมหากษัตริย์ เช่น ทรงพระกรุณาโปรดเกล้าโปรดกระหม่อมให้แต่งตั้ง" },
+                { id: "K15", category: "คำราชาศัพท์", title: "พระบรมฉายาลักษณ์", meta: "หมวดรูปภาพ • รูปถ่ายของพระมหากษัตริย์หรือสมเด็จพระบรมราชินีนาถ", body: "ใช้สำหรับรูปถ่ายของพระมหากษัตริย์และสมเด็จพระบรมราชินีนาถ หากเป็นรูปวาดใช้คำว่า 'พระบรมสาทิสลักษณ์'" },
+                { id: "K16", category: "คำราชาศัพท์", title: "พระบรมราชานุสาวรีย์", meta: "หมวดอนุสาวรีย์ • อนุสาวรีย์ของพระมหากษัตริย์", body: "อนุสาวรีย์ที่สร้างขึ้นเพื่อเทิดพระเกียรติพระมหากษัตริย์ หากสร้างถวายพระบรมวงศ์ชั้นรองลงมาใช้คำว่า 'พระราชานุสาวรีย์'" },
+                { id: "K17", category: "คำราชาศัพท์", title: "พระตำหนัก", meta: "หมวดที่ประทับ • ที่อยู่อาศัยของพระบรมวงศ์", body: "หมายถึง บ้านหรือที่ประทับของพระบรมวงศ์ หากเป็นที่ประทับส่วนพระองค์ของพระมหากษัตริย์เรียกว่า 'พระที่นั่ง' หรือ 'พระตำหนัก'" },
+                { id: "K18", category: "คำราชาศัพท์", title: "ฉลองพระองค์", meta: "หมวดเครื่องแต่งกาย • หมายถึง เสื้อผ้า", body: "หมายถึง เสื้อหรือเครื่องแต่งกายของพระมหากษัตริย์และพระบรมวงศานุวงศ์ เช่น ทรงฉลองพระองค์ชุดไทยพระราชนิยม" },
+                { id: "K19", category: "คำราชาศัพท์", title: "ทรงพระประชวร", meta: "หมวดอาการเจ็บป่วย • หมายถึง ป่วย", body: "ใช้แทนคำว่า ป่วย หรือ เจ็บป่วย สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ ส่วนการหายป่วยใช้ว่า 'ทรงหายจากพระประชวร'" },
+                { id: "K20", category: "คำราชาศัพท์", title: "สวรรคต", meta: "หมวดการสิ้นพระชนม์ • ใช้เฉพาะพระมหากษัตริย์และสมเด็จพระบรมราชินีนาถ", body: "ใช้เฉพาะการสิ้นพระชนม์ของพระมหากษัตริย์ สมเด็จพระบรมราชินีนาถ สมเด็จพระยุพราช และสมเด็จพระบรมราชชนนี ส่วนพระบรมวงศ์อื่นใช้ 'สิ้นพระชนม์'" },
+                { id: "K21", category: "คำราชาศัพท์", title: "พระสุพรรณบัฏ", meta: "หมวดแผ่นทองจารึกพระนาม • สถาปนาพระอิสริยยศชั้นเจ้าฟ้า", body: "แผ่นทองคำที่จารึกพระนามและพระอิสริยยศของสมเด็จเจ้าฟ้า หากจารึกพระนามพระองค์เจ้าใช้คำว่า 'พระหิรัญบัฏ'" },
+                { id: "K22", category: "คำราชาศัพท์", title: "ถวายพระพร", meta: "หมวดคำอวยพร • อวยพรแด่พระมหากษัตริย์และพระบรมวงศ์", body: "หมายถึง อวยพรหรือกล่าวคำอำนวยพรแด่พระมหากษัตริย์และพระบรมวงศานุวงศ์ในโอกาสอันเป็นมงคล" },
+
+                { id: "K23", category: "กฎหมายและมาตรา", title: "ประมวลกฎหมายอาญา มาตรา 288 (ฆ่าผู้อื่น)", meta: "กฎหมายอาญา • ความผิดต่อชีวิต", body: "ผู้ใดฆ่าผู้อื่น ต้องระวางโทษประหารชีวิต จำคุกตลอดชีวิต หรือจำคุกตั้งแต่สิบห้าปีถึงยี่สิบปี เป็นฐานความผิดหลักเรื่องการฆ่าผู้อื่นโดยเจตนา" },
+                { id: "K24", category: "กฎหมายและมาตรา", title: "ประมวลกฎหมายอาญา มาตรา 334 (ลักทรัพย์)", meta: "กฎหมายอาญา • ความผิดเกี่ยวกับทรัพย์", body: "ผู้ใดเอาทรัพย์ของผู้อื่น หรือที่ผู้อื่นเป็นเจ้าของรวมอยู่ด้วยไปโดยทุจริต ผู้นั้นกระทำความผิดฐานลักทรัพย์ ต้องระวางโทษจำคุกไม่เกินสามปี และปรับไม่เกินหกหมื่นบาท" },
+                { id: "K25", category: "กฎหมายและมาตรา", title: "ประมวลกฎหมายอาญา มาตรา 341 (ฉ้อโกง)", meta: "กฎหมายอาญา • ความผิดเกี่ยวกับทรัพย์", body: "ผู้ใดโดยทุจริต หลอกลวงผู้อื่นด้วยการแสดงข้อความอันเป็นเท็จ หรือปกปิดข้อความจริงซึ่งควรบอกให้แจ้ง และโดยการหลอกลวงดังว่านั้นได้ไปซึ่งทรัพย์สิน" },
+                { id: "K26", category: "กฎหมายและมาตรา", title: "ประมวลกฎหมายแพ่งและพาณิชย์ มาตรา 420 (ละเมิด)", meta: "กฎหมายแพ่ง • ความรับผิดเพื่อละเมิด", body: "ผู้ใดจงใจหรือประมาทเลินเล่อ ทำต่อบุคคลอื่นโดยผิดกฎหมายให้เขาเสียหายถึงแก่ชีวิต ร่างกาย อนามัย เสรีภาพ ทรัพย์สินหรือสิทธิอย่างหนึ่งอย่างใด ผู้นั้นทำละเมิดจำต้องใช้ค่าสินไหมทดแทน" },
+                { id: "K27", category: "กฎหมายและมาตรา", title: "พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) มาตรา 23", meta: "กฎหมายข้อมูลส่วนบุคคล • การแจ้งวัตถุประสงค์", body: "ผู้ควบคุมข้อมูลส่วนบุคคลต้องแจ้งเจ้าของข้อมูลส่วนบุคคลก่อนหรือในขณะเก็บรวบรวมข้อมูล ถึงวัตถุประสงค์ ระยะเวลาเก็บรักษา และสิทธิของเจ้าของข้อมูล" },
+                { id: "K28", category: "กฎหมายและมาตรา", title: "พ.ร.บ. คอมพิวเตอร์ มาตรา 14", meta: "กฎหมายเทคโนโลยีสารสนเทศ • ข้อมูลคอมพิวเตอร์อันเป็นเท็จ", body: "กำหนดความผิดเกี่ยวกับการนำเข้าสู่ระบบคอมพิวเตอร์ซึ่งข้อมูลที่บิดเบือนหรือปลอม หรือข้อมูลอันเป็นเท็จโดยประการที่น่าจะเกิดความเสียหายแก่ประชาชน" },
+                { id: "K29", category: "กฎหมายและมาตรา", title: "รัฐธรรมนูญแห่งราชอาณาจักรไทย มาตรา 25", meta: "กฎหมายรัฐธรรมนูญ • สิทธิและเสรีภาพของปวงชนชาวไทย", body: "สิทธิและเสรีภาพของปวงชนชาวไทยนอกจากที่บัญญัติคุ้มครองไว้เป็นการเฉพาะในรัฐธรรมนูญแล้ว การใดที่มิได้ห้ามหรือจำกัดไว้ บุคคลย่อมมีสิทธิและเสรีภาพที่จะทำการนั้นได้" },
+                { id: "K30", category: "กฎหมายและมาตรา", title: "ประมวลกฎหมายแพ่งและพาณิชย์ มาตรา 150 (โมฆะกรรม)", meta: "กฎหมายแพ่ง • นิติกรรมที่เป็นโมฆะ", body: "การใดมีวัตถุประสงค์เป็นการต้องห้ามชัดแจ้งโดยกฎหมาย เป็นการพ้นวิสัย หรือเป็นการขัดต่อความสงบเรียบร้อยหรือศีลธรรมอันดีของประชาชน การนั้นเป็นโมฆะ" },
+
+                { id: "K31", category: "ไอที", title: "การค้นหาแบบทวิภาค (Binary Search)", meta: "อัลกอริทึม • Time Complexity O(log n)", body: "อัลกอริทึมค้นหาข้อมูลในลิสต์ที่เรียงลำดับแล้ว โดยเปรียบเทียบค่ากลางและตัดช่วงค้นหาลงครึ่งหนึ่งในแต่ละรอบ ทำให้ค้นหาได้รวดเร็วมาก" },
+                { id: "K32", category: "ไอที", title: "สถาปัตยกรรม REST API & HTTP Status Codes", meta: "Web & Network • 200, 201, 400, 401, 404, 500", body: "มาตรฐานการสื่อสารระหว่างไคลเอนต์และเซิร์ฟเวอร์ผ่าน HTTP Methods (GET, POST, PUT, DELETE) พร้อมรหัสสถานะที่สื่อความหมายชัดเจน" },
+                { id: "K33", category: "ไอที", title: "การเข้ารหัสแบบ Asymmetric (RSA / ECC)", meta: "Cybersecurity • Public Key & Private Key", body: "ใช้กุญแจสาธารณะสำหรับเข้ารหัสหรือยืนยันลายเซ็นดิจิทัล และใช้กุญแจส่วนตัวสำหรับถอดรหัส เพิ่มความปลอดภัยในการสื่อสารข้ามเครือข่าย" },
+                { id: "K34", category: "ไอที", title: "ความซับซ้อนเชิงเวลา Big-O Notation", meta: "Computer Science • O(1), O(log n), O(n), O(n log n)", body: "เครื่องมือวิเคราะห์ประสิทธิภาพของอัลกอริทึมเมื่อปริมาณข้อมูล n เติบโตขึ้น เพื่อเลือกโครงสร้างข้อมูลที่เหมาะสมกับสเกลงานจริง" },
+                { id: "K35", category: "ไอที", title: "Event Delegation และ DOM Performance", meta: "Frontend Engineering • Single Listener Pattern", body: "การดักจับอีเวนต์ที่โหนดแม่จุดเดียวเพื่อลดภาระหน่วยความจำและทำให้การกด/แตะตอบสนองฉับไวบนทุกอุปกรณ์" },
+                { id: "K36", category: "ไอที", title: "คุณสมบัติ ACID ของฐานข้อมูลเชิงสัมพันธ์", meta: "Database Systems • Atomicity, Consistency, Isolation, Durability", body: "หลักประกันความถูกต้องสมบูรณ์ของธุรกรรมฐานข้อมูล แม้เกิดเหตุขัดข้องระหว่างประมวลผลข้อมูลก็ไม่สูญหายหรือคลาดเคลื่อน" },
+                { id: "K37", category: "ไอที", title: "JSON Web Token (JWT) & Stateless Auth", meta: "Authentication • Header.Payload.Signature", body: "โทเค็นที่ลงลายเซ็นดิจิทัลสำหรับยืนยันตัวตนและสิทธิ์ของผู้ใช้งานแบบ Stateless โดยไม่ต้องเก็บ session ไว้บนหน่วยความจำเซิร์ฟเวอร์" },
+                { id: "K38", category: "ไอที", title: "CI/CD Pipeline และ Containerization", meta: "DevOps • Automated Build & Deploy", body: "กระบวนการทดสอบและนำส่งซอฟต์แวร์อัตโนมัติร่วมกับการบรรจุแอปพลิเคชันในคอนเทนเนอร์ ทำให้ทำงานได้เสถียรเหมือนกันทุกสภาพแวดล้อม" },
+
+                { id: "K39", category: "วิทยาศาสตร์", title: "กฎการเคลื่อนที่ข้อที่ 2 ของนิวตัน (F = ma)", meta: "ฟิสิกส์ • กลศาสตร์คลาสสิก", body: "ความเร่งของวัตถุแปรผันตรงกับแรงลัพธ์ที่กระทำต่อวัตถุ และแปรผกผันกับมวลของวัตถุ (ΣF = ma)" },
+                { id: "K40", category: "วิทยาศาสตร์", title: "กฎทรงพลังงาน (Law of Conservation of Energy)", meta: "ฟิสิกส์ • พลังงานและอุณหพลศาสตร์", body: "พลังงานไม่สามารถถูกสร้างขึ้นใหม่หรือทำลายให้สูญหายได้ แต่สามารถเปลี่ยนรูปจากพลังงานหนึ่งไปเป็นอีกพลังงานหนึ่งได้" },
+                { id: "K41", category: "วิทยาศาสตร์", title: "การสังเคราะห์ด้วยแสง (Photosynthesis)", meta: "ชีววิทยา • พืชและพลังงานชีวภาพ", body: "กระบวนการที่พืชเปลี่ยนพลังงานแสง น้ำ และคาร์บอนไดออกไซด์ให้เป็นน้ำตาลกลูโคสและก๊าซออกซิเจนโดยอาศัยคลอโรฟิลล์" },
+                { id: "K42", category: "วิทยาศาสตร์", title: "โครงสร้างดีเอ็นเอ (DNA Double Helix)", meta: "ชีววิทยาโมเลกุล • คู่เบส A-T และ C-G", body: "สารพันธุกรรมสายคู่บิดเกลียวที่เก็บรหัสพันธุกรรมของสิ่งมีชีวิต โดยเบสคู่สมจับกันด้วยพันธะไฮโดรเจนอย่างจำเพาะ" },
+                { id: "K43", category: "วิทยาศาสตร์", title: "พันธะไอออนิกและพันธะโคเวเลนต์", meta: "เคมี • พันธะเคมีระหว่างอะตอม", body: "พันธะไอออนิกเกิดจากการถ่ายโอนอิเล็กตรอนระหว่างอะตอม ส่วนพันธะโคเวเลนต์เกิดจากการใช้อิเล็กตรอนร่วมกัน" },
+                { id: "K44", category: "วิทยาศาสตร์", title: "ปรากฏการณ์ดอปเพลอร์ (Doppler Effect)", meta: "ฟิสิกส์คลื่น • Redshift & Blueshift", body: "การเปลี่ยนแปลงความถี่ของคลื่นเมื่อแหล่งกำเนิดคลื่นหรือผู้สังเกตเคลื่อนที่เข้าหาหรือออกจากกัน" },
+                { id: "K45", category: "วิทยาศาสตร์", title: "วัฏจักรคาร์บอนและสมดุลภูมิอากาศ", meta: "วิทยาศาสตร์สิ่งแวดล้อม • Carbon Cycle", body: "การหมุนเวียนของธาตุคาร์บอนระหว่างชั้นบรรยากาศ มหาสมุทร สิ่งมีชีวิต และเปลือกโลก ซึ่งรักษาสมดุลอุณหภูมิของโลก" },
+                { id: "K46", category: "วิทยาศาสตร์", title: "หลักความไม่แน่นอนของไฮเซนเบิร์ก", meta: "ฟิสิกส์ควอนตัม • Quantum Mechanics", body: "ในระดับอนุภาคควอนตัม ไม่สามารถวัดทั้งตำแหน่งและโมเมนตัมได้อย่างแม่นยำสมบูรณ์พร้อมกันในเวลาเดียว" },
+
+                { id: "K47", category: "จิตวิทยา", title: "อคติยืนยัน (Confirmation Bias)", meta: "จิตวิทยาการรู้คิด • Cognitive Bias", body: "แนวโน้มที่สมองเลือกรับและตีความข้อมูลให้สอดคล้องกับความเชื่อเดิม และมองข้ามหลักฐานที่ขัดแย้ง" },
+                { id: "K48", category: "จิตวิทยา", title: "ปรากฏการณ์ดันนิง-ครูเกอร์ (Dunning-Kruger Effect)", meta: "จิตวิทยาการรู้คิด • Self-Assessment Bias", body: "ปรากฏการณ์ที่ผู้มีประสบการณ์ในเรื่องใดยังน้อยมักประเมินความสามารถของตนเองสูงเกินจริงเพราะยังไม่เห็นความซับซ้อนทั้งหมด" },
+                { id: "K49", category: "จิตวิทยา", title: "ภาวะหมดไฟในการทำงาน (Burnout Syndrome)", meta: "จิตวิทยาองค์กร • Emotional Exhaustion", body: "ภาวะอ่อนล้าทางอารมณ์ ร่างกาย และจิตใจจากความเครียดสะสมเรื้อรัง ทำให้ประสิทธิภาพและแรงจูงใจในการทำงานลดลง" },
+                { id: "K50", category: "จิตวิทยา", title: "ความขัดแย้งทางความคิด (Cognitive Dissonance)", meta: "จิตวิทยาสังคม • ทฤษฎีของ Leon Festinger", body: "ความตึงเครียดทางจิตใจเมื่อมีความเชื่อหรือการกระทำที่ขัดแย้งกัน ทำให้บุคคลพยายามปรับเหตุผลหรือพฤติกรรมให้สอดคล้องกัน" },
+                { id: "K51", category: "จิตวิทยา", title: "กรอบความคิดเติบโต (Growth Mindset)", meta: "จิตวิทยาการเรียนรู้ • Carol Dweck", body: "ความเชื่อว่าทักษะและความสามารถพัฒนาได้ผ่านความพยายาม การฝึกฝน และการเรียนรู้จากข้อผิดพลาด" },
+                { id: "K52", category: "จิตวิทยา", title: "ผลกระทบผู้ยืนดู (Bystander Effect)", meta: "จิตวิทยาสังคม • Diffusion of Responsibility", body: "แนวโน้มที่บุคคลจะเข้าช่วยเหลือผู้ประสบเหตุน้อยลงเมื่อมีผู้อื่นอยู่ในเหตุการณ์จำนวนมากเนื่องจากเกิดการกระจายความรับผิดชอบ" },
+                { id: "K53", category: "จิตวิทยา", title: "การเสริมแรงทางบวก (Positive Reinforcement)", meta: "จิตวิทยาพฤติกรรม • Operant Conditioning", body: "การให้รางวัลหรือผลตอบรับเชิงบวกทันทีหลังเกิดพฤติกรรมที่พึงประสงค์ เพื่อเพิ่มความถี่ของพฤติกรรมนั้นในอนาคต" },
+                { id: "K54", category: "จิตวิทยา", title: "การแบ่งกลุ่มข้อมูล (Chunking)", meta: "จิตวิทยาความจำ • Working Memory", body: "การจัดกลุ่มข้อมูลย่อย ๆ เป็นหน่วยที่มีความหมาย ช่วยขยายขีดจำกัดของความจำระยะสั้นและจดจำได้แม่นยำขึ้น" },
+
+                { id: "K55", category: "คณิตศาสตร์", title: "ทฤษฎีบทพีทาโกรัส (a² + b² = c²)", meta: "เรขาคณิต • รูปสามเหลี่ยมมุมฉาก", body: "ในรูปสามเหลี่ยมมุมฉาก กำลังสองของความยาวด้านตรงข้ามมุมฉากเท่ากับผลบวกของกำลังสองของความยาวด้านประกอบมุมฉากทั้งสอง" },
+                { id: "K56", category: "คณิตศาสตร์", title: "ลำดับฟีโบนัชชีและสัดส่วนทองคำ (φ ≈ 1.618)", meta: "ทฤษฎีจำนวน • Fibonacci & Golden Ratio", body: "ลำดับที่แต่ละพจน์เกิดจากผลบวกของสองพจน์ก่อนหน้า (0, 1, 1, 2, 3, 5, 8, 13, ...) โดยอัตราส่วนพจน์ติดกันเข้าใกล้ค่า φ ≈ 1.618" },
+                { id: "K57", category: "คณิตศาสตร์", title: "ทฤษฎีบทของเบส์ (Bayes' Theorem)", meta: "ความน่าจะเป็น • Conditional Probability", body: "สูตรปรับปรุงความน่าจะเป็นของเหตุการณ์เมื่อได้รับหลักฐานหรือข้อมูลใหม่ P(A|B) = [P(B|A) × P(A)] / P(B)" },
+                { id: "K58", category: "คณิตศาสตร์", title: "อนุพันธ์และอินทิกรัลเบื้องต้น (Calculus)", meta: "แคลคูลัส • อัตราการเปลี่ยนแปลงและพื้นที่ใต้กราฟ", body: "อนุพันธ์ใช้วัดอัตราการเปลี่ยนแปลงขณะใดขณะหนึ่ง ส่วนอินทิกรัลใช้วัดปริมาณสะสมและพื้นที่ใต้เส้นโค้ง" },
+                { id: "K59", category: "คณิตศาสตร์", title: "ค่าเฉลี่ย มัธยฐาน และฐานนิยม", meta: "สถิติพรรณนา • การวัดแนวโน้มสู่ส่วนกลาง", body: "ค่าเฉลี่ยคือผลรวมหารจำนวนข้อมูล มัธยฐานคือค่ากึ่งกลางเมื่อเรียงลำดับ และฐานนิยมคือค่าที่ปรากฏบ่อยที่สุด" },
+                { id: "K60", category: "คณิตศาสตร์", title: "ลอการิทึมและเลขยกกำลัง", meta: "พีชคณิต • log_b(x) = y ↔ b^y = x", body: "ลอการิทึมเป็นฟังก์ชันผกผันของเลขยกกำลัง ช่วยย่อสเกลตัวเลขขนาดใหญ่และแปลงการคูณเป็นการบวก" },
+                { id: "K61", category: "คณิตศาสตร์", title: "เมทริกซ์และการแปลงเชิงเส้น", meta: "พีชคณิตเชิงเส้น • Linear Transformation", body: "ตารางตัวเลขที่ใช้แทนการหมุน การย่อขยาย และการแก้ระบบสมการหลายตัวแปรในงานกราฟิก 3D และ AI" },
+                { id: "K62", category: "คณิตศาสตร์", title: "การเรียงสับเปลี่ยนและการจัดหมู่ (nPr & nCr)", meta: "คณิตศาสตร์เชิงการจัด • Combinatorics", body: "การเรียงสับเปลี่ยน (nPr) คำนึงถึงลำดับก่อน-หลัง ส่วนการจัดหมู่ (nCr) เลือกกลุ่มโดยไม่คำนึงถึงลำดับ" }
+            ];
+
+            // =========================================================================
+            // 3. QUIZ QUESTIONS, 3D FLASHCARDS & DOCUMENT TEMPLATES
+            // =========================================================================
+            const QUIZ_BANK = [
+                { cat: "คำราชาศัพท์", q: "คำราชาศัพท์ของคำว่า 'กิน' สำหรับพระมหากษัตริย์คือคำใด?", options: ["เสวย", "ฉัน", "บรรทม", "เสด็จ"], answer: 0, explain: "'เสวย' ใช้สำหรับพระมหากษัตริย์และพระบรมวงศานุวงศ์ ส่วน 'ฉัน' ใช้สำหรับพระภิกษุสามเณร" },
+                { cat: "คำราชาศัพท์", q: "คำว่า 'พระเนตร' ตรงกับอวัยวะส่วนใด?", options: ["หู", "ดวงตา", "ปาก", "มือ"], answer: 1, explain: "'พระเนตร' แปลว่า ดวงตา และ 'ทอดพระเนตร' แปลว่า มอง หรือ ดู" },
+                { cat: "กฎหมายและมาตรา", q: "ประมวลกฎหมายอาญา มาตรา 334 บัญญัติความผิดฐานใด?", options: ["ลักทรัพย์", "ฆ่าผู้อื่น", "ทำละเมิด", "ฉ้อโกง"], answer: 0, explain: "มาตรา 334 คือความผิดฐานลักทรัพย์ ส่วนมาตรา 288 คือฆ่าผู้อื่น และมาตรา 341 คือฉ้อโกง" },
+                { cat: "กฎหมายและมาตรา", q: "หลักเรื่อง 'ละเมิด' อยู่ในประมวลกฎหมายแพ่งและพาณิชย์มาตราใด?", options: ["มาตรา 150", "มาตรา 288", "มาตรา 420", "มาตรา 334"], answer: 2, explain: "ป.พ.พ. มาตรา 420 บัญญัติหลักความรับผิดเพื่อละเมิดและการชดใช้ค่าสินไหมทดแทน" },
+                { cat: "ไอที", q: "อัลกอริทึม Binary Search มีความซับซ้อนเชิงเวลาเท่าใด?", options: ["O(n²)", "O(log n)", "O(n!)", "O(2^n)"], answer: 1, explain: "Binary Search ตัดช่วงการค้นหาลงครึ่งหนึ่งในแต่ละรอบ จึงเป็น O(log n)" },
+                { cat: "วิทยาศาสตร์", q: "สมการ F = ma ตรงกับกฎการเคลื่อนที่ข้อใดของนิวตัน?", options: ["กฎข้อที่ 1", "กฎข้อที่ 2", "กฎข้อที่ 3", "กฎอนุรักษ์มวล"], answer: 1, explain: "กฎการเคลื่อนที่ข้อที่ 2 ของนิวตันระบุว่าแรงลัพธ์เท่ากับมวลคูณความเร่ง (ΣF = ma)" },
+                { cat: "จิตวิทยา", q: "อคติที่ทำให้สมองเลือกรับเฉพาะข้อมูลที่ตรงกับความเชื่อเดิมเรียกว่าอะไร?", options: ["Confirmation Bias", "Chunking", "Growth Mindset", "Bystander Effect"], answer: 0, explain: "Confirmation Bias คืออคติยืนยันที่ทำให้มองข้ามหลักฐานที่ขัดแย้งกับความเชื่อเดิม" },
+                { cat: "คณิตศาสตร์", q: "สามเหลี่ยมมุมฉากที่มีด้านประกอบมุมฉากยาว 6 และ 8 มีด้านตรงข้ามมุมฉากยาวเท่าใด?", options: ["10", "12", "14", "48"], answer: 0, explain: "จากทฤษฎีบทพีทาโกรัส c² = 6² + 8² = 100 ดังนั้น c = 10" }
+            ];
+
+            const FLASHCARDS = [
+                { cat: "คำราชาศัพท์", front: "เสด็จพระราชดำเนิน", back: "กิริยา 'ไป' หรือ 'มา' สำหรับพระมหากษัตริย์ สมเด็จพระบรมราชินีนาถ และพระบรมวงศ์ชั้นสูง" },
+                { cat: "คำราชาศัพท์", front: "กราบบังคมทูล vs กราบทูล", back: "'กราบบังคมทูล' ใช้กับพระมหากษัตริย์และสมเด็จพระบรมราชินีนาถ ส่วน 'กราบทูล' ใช้กับพระบรมวงศ์ชั้นรองลงมา" },
+                { cat: "กฎหมายและมาตรา", front: "ประมวลกฎหมายอาญา มาตรา 288", back: "ผู้ใดฆ่าผู้อื่น ต้องระวางโทษประหารชีวิต จำคุกตลอดชีวิต หรือจำคุกตั้งแต่ 15 ปีถึง 20 ปี" },
+                { cat: "กฎหมายและมาตรา", front: "ป.พ.พ. มาตรา 420", back: "หลักความรับผิดเพื่อละเมิด ผู้ใดจงใจหรือประมาทเลินเล่อทำต่อบุคคลอื่นโดยผิดกฎหมายจนเสียหาย ต้องใช้ค่าสินไหมทดแทน" },
+                { cat: "ไอที", front: "Binary Search • O(log n)", back: "ค้นหาข้อมูลบนลิสต์ที่เรียงลำดับแล้วโดยเปรียบเทียบค่ากลางและตัดช่วงค้นหาออกทีละครึ่ง" },
+                { cat: "ไอที", front: "Event Delegation", back: "การผูกตัวรับอีเวนต์ที่องค์ประกอบแม่จุดเดียวเพื่อประสิทธิภาพสูงสุดและรองรับปุ่มที่สร้างใหม่ทันที" },
+                { cat: "วิทยาศาสตร์", front: "กฎทรงพลังงาน", back: "พลังงานไม่สามารถสร้างขึ้นใหม่หรือทำลายให้สูญหายได้ แต่เปลี่ยนรูปจากพลังงานหนึ่งไปเป็นอีกพลังงานหนึ่งได้" },
+                { cat: "วิทยาศาสตร์", front: "คู่เบสของ DNA", back: "อะดีนีน (A) จับคู่กับไทมีน (T) และไซโทซีน (C) จับคู่กับกัวนีน (G)" },
+                { cat: "จิตวิทยา", front: "Confirmation Bias", back: "อคติยืนยัน — เลือกรับข้อมูลที่สนับสนุนความเชื่อเดิมและมองข้ามหลักฐานที่ขัดแย้ง" },
+                { cat: "จิตวิทยา", front: "Growth Mindset", back: "กรอบความคิดเติบโต — เชื่อว่าทักษะและความสามารถพัฒนาได้ผ่านความพยายามและการเรียนรู้" },
+                { cat: "คณิตศาสตร์", front: "พีทาโกรัส (a² + b² = c²)", back: "ความสัมพันธ์ของความยาวด้านทั้งสามในรูปสามเหลี่ยมมุมฉาก โดย c คือด้านตรงข้ามมุมฉาก" },
+                { cat: "คณิตศาสตร์", front: "Bayes' Theorem", back: "สูตรคำนวณความน่าจะเป็นแบบมีเงื่อนไขเมื่อมีข้อมูลหรือหลักฐานใหม่เข้ามาปรับปรุง" }
+            ];
+
+            const DOC_TEMPLATES = {
+                official: {
+                    header: "PURPLE MIND 3D • หนังสือราชการ",
+                    ref: "ที่ พม 2026/001",
+                    subject: "เรื่อง การจัดส่งข้อมูลและเอกสารประกอบการพิจารณา",
+                    recipient: "เรียน ผู้บริหารสูงสุด / ผู้เกี่ยวข้อง",
+                    body: "ด้วยงานธุรการได้รวบรวมและตรวจสอบความถูกต้องของข้อมูล รายการเอกสาร และรายละเอียดประกอบการดำเนินงานเรียบร้อยแล้ว จึงเรียนมาเพื่อโปรดพิจารณาและดำเนินการในส่วนที่เกี่ยวข้องต่อไป",
+                    signerName: "เจ้าหน้าที่ธุรการอาวุโส",
+                    signerPos: "ฝ่ายอำนวยการและงานสารบรรณ",
+                    accent: "gold"
+                },
+                memo: {
+                    header: "PURPLE MIND 3D • บันทึกข้อความ",
+                    ref: "บันทึกที่ พม/บค 014",
+                    subject: "เรื่อง รายงานความคืบหน้างานเอกสารและการประสานงาน",
+                    recipient: "เรียน ผู้ช่วยผู้บริหาร",
+                    body: "ตามที่ได้รับมอบหมายให้ดำเนินการจัดทำและตรวจสอบรายการเอกสารในระบบ PURPLE MIND 3D บัดนี้ได้ดำเนินการเรียบร้อยแล้ว อยู่ระหว่างส่งมอบเพื่อบรรจุเข้าแฟ้มงานและติดตามผลตามลำดับ",
+                    signerName: "เจ้าหน้าที่ธุรการ",
+                    signerPos: "งานธุรการและเอกสาร",
+                    accent: "cyan"
+                },
+                certificate: {
+                    header: "PURPLE MIND 3D • หนังสือรับรอง",
+                    ref: "เลขที่รับรอง รร-2026/88",
+                    subject: "เรื่อง หนังสือรับรองความครบถ้วนของข้อมูลและเอกสาร",
+                    recipient: "ให้ไว้แก่ ผู้ผ่านการตรวจสอบมาตรฐานข้อมูล",
+                    body: "ขอรับรองว่าข้อมูลและเอกสารตามรายการที่ระบุได้ผ่านการตรวจสอบความครบถ้วน ความถูกต้องของเนื้อหา และการจัดรูปแบบตามมาตรฐานของระบบ PURPLE MIND 3D เรียบร้อยแล้ว",
+                    signerName: "ผู้บริหารสูงสุด",
+                    signerPos: "ผู้อำนวยการระบบ PURPLE MIND 3D",
+                    accent: "gold"
+                },
+                summary: {
+                    header: "PURPLE MIND 3D • สรุปผลราชการ",
+                    ref: "สรุปผลที่ สผ-2026/09",
+                    subject: "เรื่อง รายงานสรุปผลการดำเนินงานธุรการและคลังความรู้",
+                    recipient: "เรียน คณะผู้บริหารและทีมปฏิบัติการ",
+                    body: "สรุปผลการดำเนินงาน: จัดเตรียมเอกสาร ตรวจสอบสถานะรายการค้าง อัปเดตคลังความรู้ 62 หัวข้อ และบันทึกความเคลื่อนไหวงานธุรการครบถ้วน พร้อมส่งออกเอกสารภาพ PNG 1080×1350",
+                    signerName: "ผู้ช่วยผู้บริหารสูงสุด",
+                    signerPos: "ฝ่ายประสานงานบริหาร",
+                    accent: "purple"
+                }
+            };
+
+            // =========================================================================
+            // 4. STATE & PERSISTENCE
+            // =========================================================================
+            function makeDefaultProfiles() {
+                const map = {};
+                ROLES.forEach(function (r) {
+                    map[r] = { xp: ROLE_INFO[r].baseXp, customTitle: ROLE_INFO[r].defaultTitle };
+                });
+                return map;
+            }
+
+            function makeDefaultMembers() {
+                return [
+                    { id: "M-01", name: "กมลชนก พิมาน", role: "officer", xp: 460, customTitle: "หัวหน้างานสารบรรณ" },
+                    { id: "M-02", name: "ธนกร วงศ์สวัสดิ์", role: "admin", xp: 1020, customTitle: "ผู้ดูแลคลังความรู้หลัก" },
+                    { id: "M-03", name: "ปวีณา สุขเกษม", role: "guest", xp: 290, customTitle: "สมาชิกดีเด่นประจำเดือน" }
+                ];
+            }
+
+            function makeDefaultState() {
+                return {
+                    role: "guest",
+                    tab: "knowledge",
+                    filter: "ALL",
+                    search: "",
+                    pendingRole: "owner",
+                    pins: { owner: "9999", assistant: "7777", admin: "2468", officer: "1234" },
+                    announcement: "",
+                    maintenance: false,
+                    recruitOpen: { admin: true, officer: true },
+                    profiles: makeDefaultProfiles(),
+                    members: makeDefaultMembers(),
+                    knowledge: KNOWLEDGE_DATA.slice(),
+                    dailyIndex: 0,
+                    quizIndex: 0,
+                    quizScore: 0,
+                    blitzActive: false,
+                    blitzLeft: 60,
+                    flashIndex: 0,
+                    flashFlipped: false,
+                    visitors: 1,
+                    visitorLogs: [],
+                    officerLogFilter: "ALL",
+                    officerLogSearch: "",
+                    officerLogs: [
+                        { id: "OL-1", time: "เริ่มต้นระบบ", status: "เสร็จสิ้น", text: "เปิดใช้งานระบบเอกสาร 1080×1350 และแฟ้มงานธุรการ PURPLE MIND 3D" }
+                    ],
+                    officerChecklist: [
+                        { id: "CK-1", label: "ตรวจสอบความถูกต้องของคำราชาศัพท์และเลขที่หนังสือราชการ", done: true },
+                        { id: "CK-2", label: "อัปเดตสถานะบันทึกงานธุรการประจำวัน", done: false },
+                        { id: "CK-3", label: "ตรวจสอบรายการแจ้งบัคและคำขอติดต่อจากผู้ใช้งาน", done: false },
+                        { id: "CK-4", label: "ส่งออกเอกสาร PNG 1080×1350 ให้ผู้บริหารตรวจสอบ", done: false }
+                    ],
+                    bugs: [
+                        { id: "BUG-01", sender: "ทีมตรวจสอบระบบ", category: "คลังความรู้ / คำราชาศัพท์ / มาตรา", message: "ตรวจสอบความครบถ้วนของคลังความรู้ 62 หัวข้อและระบบยศ Lv.1–Lv.10 เรียบร้อยแล้ว", status: "แก้ไขแล้ว", time: "พร้อมใช้งาน" }
+                    ],
+                    applications: [
+                        { id: "APP-01", name: "กมลชนก พิมาน", position: "เจ้าหน้าที่ธุรการ", contact: "Line: kamol_ops", note: "เชี่ยวชาญการจัดทำหนังสือราชการและตรวจสอบข้อมูลคลังความรู้", status: "รอตรวจสอบ", time: "วันนี้" }
+                    ],
+                    aiMessages: [
+                        { sender: "ai", text: "สวัสดีครับ ยินดีต้อนรับสู่ PURPLE MIND 3D ถามข้อมูลจากคลัง 62 หัวข้อ (คำราชาศัพท์ กฎหมายและมาตรา ไอที วิทยาศาสตร์ จิตวิทยา คณิตศาสตร์) หรือให้ช่วยร่างหนังสือราชการได้เลยครับ" }
+                    ],
+                    docDraft: Object.assign({}, DOC_TEMPLATES.official)
+                };
+            }
+
+            function loadAppState() {
+                const def = makeDefaultState();
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return def;
+                    const p = JSON.parse(raw);
+                    if (!p || typeof p !== "object") return def;
+
+                    const profs = makeDefaultProfiles();
+                    if (p.profiles && typeof p.profiles === "object") {
+                        ROLES.forEach(function (r) {
+                            if (p.profiles[r]) {
+                                if (typeof p.profiles[r].xp === "number") profs[r].xp = Math.max(0, Math.floor(p.profiles[r].xp));
+                                if (typeof p.profiles[r].customTitle === "string") profs[r].customTitle = p.profiles[r].customTitle;
+                            }
+                        });
+                    }
+
+                    const mems = Array.isArray(p.members) && p.members.length
+                        ? p.members.slice(0, 60).map(function (m, idx) {
+                            const rk = ROLES.includes(m && m.role) ? m.role : "guest";
+                            return {
+                                id: (m && m.id) || ("M-" + (idx + 1)),
+                                name: String((m && m.name) || ("สมาชิก #" + (idx + 1))).trim(),
+                                role: rk,
+                                xp: Math.max(0, Math.floor(Number(m && m.xp) || 0)),
+                                customTitle: typeof (m && m.customTitle) === "string" ? m.customTitle : ""
+                            };
+                        })
+                        : makeDefaultMembers();
+
+                    return Object.assign({}, def, p, {
+                        role: ROLES.includes(p.role) ? p.role : "guest",
+                        pins: Object.assign({}, def.pins, p.pins || {}),
+                        recruitOpen: Object.assign({}, def.recruitOpen, p.recruitOpen || {}),
+                        profiles: profs,
+                        members: mems,
+                        knowledge: Array.isArray(p.knowledge) && p.knowledge.length >= 62 ? p.knowledge : KNOWLEDGE_DATA.slice(),
+                        visitorLogs: Array.isArray(p.visitorLogs) ? p.visitorLogs.slice(0, 50) : [],
+                        officerLogs: Array.isArray(p.officerLogs) && p.officerLogs.length ? p.officerLogs.slice(0, 50) : def.officerLogs,
+                        officerChecklist: Array.isArray(p.officerChecklist) && p.officerChecklist.length ? p.officerChecklist : def.officerChecklist,
+                        bugs: Array.isArray(p.bugs) ? p.bugs.slice(0, 50) : def.bugs,
+                        applications: Array.isArray(p.applications) ? p.applications.slice(0, 50) : def.applications,
+                        aiMessages: Array.isArray(p.aiMessages) && p.aiMessages.length ? p.aiMessages.slice(-24) : def.aiMessages,
+                        docDraft: Object.assign({}, def.docDraft, p.docDraft || {})
+                    });
+                } catch (_e) {
+                    return def;
+                }
+            }
+
+            let state = loadAppState();
+            let blitzInterval = null;
+            let activeKnowledgeId = "K01";
+            let cmdCounter = 0;
+
+            function persistState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (_e) {}
+            }
+
+            function recordBanner(label) {
+                cmdCounter += 1;
+                const banner = document.getElementById("liveActionBanner");
+                const counter = document.getElementById("liveTapBadge");
+                if (banner) banner.textContent = "ล่าสุด: " + String(label || "") + " • แท็บ: " + state.tab + " • บทบาท: " + ROLE_INFO[state.role].label;
+                if (counter) counter.textContent = "คำสั่งที่ทำงาน: " + cmdCounter;
+            }
+
+            // =========================================================================
+            // 5. HELPERS, TOAST & RANKS/LEVELS ENGINE
+            // =========================================================================
+            function esc(str) {
+                return String(str == null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function currentClock() {
+                try {
+                    return new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+                } catch (_e) {
+                    return "ล่าสุด";
+                }
+            }
+
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = document.getElementById("pmToast");
+                if (!el) return;
+                el.textContent = String(msg || "");
+                el.classList.add("is-visible");
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    el.classList.remove("is-visible");
+                }, 2200);
+            }
+
+            function calcRank(xpVal, roleKey, customTitle) {
+                const r = ROLES.includes(roleKey) ? roleKey : "guest";
+                const xp = Math.max(0, Math.floor(Number(xpVal) || 0));
+                let cur = RANK_LEVELS[0];
+                let next = null;
+                for (let i = 0; i < RANK_LEVELS.length; i++) {
+                    if (xp >= RANK_LEVELS[i].minXp) {
+                        cur = RANK_LEVELS[i];
+                        next = RANK_LEVELS[i + 1] || null;
+                    }
+                }
+                const pct = next && next.minXp > cur.minXp
+                    ? Math.max(4, Math.min(100, Math.round(((xp - cur.minXp) / (next.minXp - cur.minXp)) * 100)))
+                    : 100;
+                const custom = String(customTitle || "").trim();
+                return {
+                    role: r,
+                    roleName: ROLE_INFO[r].label,
+                    roleIcon: ROLE_INFO[r].icon,
+                    xp: xp,
+                    level: cur.level,
+                    title: custom || cur.title,
+                    nextTitle: next ? next.title : "ระดับสูงสุด",
+                    nextMinXp: next ? next.minXp : cur.minXp,
+                    minXp: cur.minXp,
+                    perk: cur.perk,
+                    pct: pct
+                };
+            }
+
+            function getRoleRank(role) {
+                const r = ROLES.includes(role) ? role : "guest";
+                const p = state.profiles[r] || { xp: 0, customTitle: "" };
+                return calcRank(p.xp, r, p.customTitle);
+            }
+
+            function getMemberRank(member) {
+                if (!member) return calcRank(0, "guest", "");
+                return calcRank(member.xp, member.role, member.customTitle);
+            }
+
+            function upsertMember(name, roleKey, initialXp, customTitle) {
+                const clean = String(name || "").trim();
+                if (!clean) return null;
+                const r = ROLES.includes(roleKey) ? roleKey : "guest";
+                const found = state.members.find(function (m) {
+                    return m.name.toLowerCase() === clean.toLowerCase();
+                });
+                if (found) {
+                    if (ROLES.includes(roleKey)) found.role = roleKey;
+                    if (typeof customTitle === "string" && customTitle.trim()) found.customTitle = customTitle.trim();
+                    return found;
+                }
+                const item = {
+                    id: "M-" + Date.now().toString(36) + "-" + Math.floor(10 + Math.random() * 89),
+                    name: clean,
+                    role: r,
+                    xp: Math.max(0, Math.floor(Number(initialXp) || 50)),
+                    customTitle: String(customTitle || "").trim()
+                };
+                state.members.unshift(item);
+                return item;
+            }
+
+            function addXp(delta, reason, targetRole) {
+                const r = ROLES.includes(targetRole) ? targetRole : state.role;
+                const before = getRoleRank(r);
+                state.profiles[r].xp = Math.max(0, before.xp + (Number(delta) || 0));
+                const after = getRoleRank(r);
+                persistState();
+                renderHeaderAndHero();
+                if (after.level > before.level) {
+                    showToast("🎉 เลเวลอัป! " + after.roleName + " ขึ้นสู่ Lv." + after.level + " (" + after.title + ")");
+                } else if (reason) {
+                    showToast("+" + delta + " XP • " + reason);
+                }
+            }
+
+            function buildRankCardHtml(role) {
+                const d = getRoleRank(role);
+                const xpLine = d.nextMinXp > d.minXp
+                    ? d.xp + " / " + d.nextMinXp + " XP (ถัดไป: " + d.nextTitle + ")"
+                    : d.xp + " XP (ระดับสูงสุด Lv.10)";
+                const memberPills = state.members.slice(0, 6).map(function (m) {
+                    const md = getMemberRank(m);
+                    return '<span class="member-chip">' + md.roleIcon + ' ' + esc(m.name) + ' • Lv.' + md.level + ' ' + esc(md.title) + ' (' + md.xp + ' XP)</span>';
+                }).join("");
+
+                return (
+                    '<div class="row-between">' +
+                        '<div class="row-gap">' +
+                            '<span class="pill pill-gold">Lv.' + d.level + ' • ' + esc(d.title) + '</span>' +
+                            '<span class="pill pill-purple">' + d.roleIcon + ' ' + esc(d.roleName) + '</span>' +
+                        '</div>' +
+                        '<span class="p-soft" style="font-size:0.85rem;font-weight:700;">' + esc(xpLine) + '</span>' +
+                    '</div>' +
+                    '<div class="xp-track"><div class="xp-fill" style="width:' + d.pct + '%;"></div></div>' +
+                    '<div class="p-muted" style="font-size:0.84rem;">สิทธิประจำยศ: ' + esc(d.perk) + '</div>' +
+                    (memberPills
+                        ? '<div style="display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid rgba(250,204,21,0.18);">' +
+                              '<span class="p-muted" style="font-size:0.8rem;">ยศและเลเวลที่มอบให้สมาชิก/บุคคลอื่น:</span>' +
+                              '<div class="row-gap">' + memberPills + '</div>' +
+                          '</div>'
+                        : '')
+                );
+            }
+
+            function trackVisit(label) {
+                state.visitors = (Number(state.visitors) || 0) + 1;
+                state.visitorLogs.unshift({
+                    time: currentClock(),
+                    role: ROLE_INFO[state.role].label,
+                    action: String(label || "เข้าใช้งานระบบ")
+                });
+                if (state.visitorLogs.length > 50) state.visitorLogs.length = 50;
+                persistState();
+                renderHeaderAndHero();
+            }
+
+            // =========================================================================
+            // 6. HEADER, HERO, DAILY INSIGHT & 62 KNOWLEDGE ENTRIES
+            // =========================================================================
+            function renderHeaderAndHero() {
+                const rk = getRoleRank(state.role);
+                const rolePill = document.getElementById("topRoleRankBadge");
+                if (rolePill) {
+                    rolePill.textContent = rk.roleName + " • Lv." + rk.level + " • " + rk.title;
+                }
+
+                const visPill = document.getElementById("topVisitorBadge");
+                if (visPill) {
+                    visPill.textContent = "ผู้เข้าชม: " + state.visitors;
+                }
+
+                const stPill = document.getElementById("topStatusBadge");
+                if (stPill) {
+                    stPill.textContent = state.maintenance ? "สถานะระบบ: ปิดปรับปรุง" : "สถานะระบบ: ปกติ";
+                    stPill.className = "pill " + (state.maintenance ? "pill-rose" : "pill-emerald");
+                }
+
+                const annBox = document.getElementById("announcementBanner");
+                const annText = document.getElementById("announcementText");
+                if (annBox && annText) {
+                    if (state.announcement && state.announcement.trim()) {
+                        annBox.classList.remove("hidden");
+                        annText.textContent = state.announcement.trim();
+                    } else {
+                        annBox.classList.add("hidden");
+                    }
+                }
+
+                const heroRank = document.getElementById("heroRankStrip");
+                if (heroRank) {
+                    heroRank.innerHTML = buildRankCardHtml(state.role);
+                }
+
+                const activeTabBtn = document.getElementById("activeRoleTabBtn");
+                if (activeTabBtn) {
+                    if (state.role !== "guest") {
+                        activeTabBtn.classList.remove("hidden");
+                        activeTabBtn.textContent = ROLE_INFO[state.role].icon + " พื้นที่ปฏิบัติการ" + ROLE_INFO[state.role].label;
+                    } else {
+                        activeTabBtn.classList.add("hidden");
+                    }
+                }
+            }
+
+            function renderDailyInsight() {
+                const card = document.getElementById("dailyInsightCard");
+                if (!card) return;
+                const list = state.knowledge.length ? state.knowledge : KNOWLEDGE_DATA;
+                const item = list[Math.abs(Number(state.dailyIndex) || 0) % list.length];
+                card.innerHTML =
+                    '<div class="row-between" style="margin-bottom:8px;">' +
+                        '<div class="row-gap">' +
+                            '<span class="pill pill-purple">' + esc(item.category) + '</span>' +
+                            '<span class="h3-card">' + esc(item.title) + '</span>' +
+                        '</div>' +
+                        '<button type="button" class="btn btn-ghost btn-sm" data-action="open-k" data-kid="' + esc(item.id) + '" onclick="window.pmOpenKnowledge(\'' + esc(item.id) + '\')">อ่านฉบับเต็ม</button>' +
+                    '</div>' +
+                    '<div class="k-subtag" style="margin-bottom:8px;">' + esc(item.meta) + '</div>' +
+                    '<p class="p-soft">' + esc(item.body) + '</p>';
+            }
+
+            function renderKnowledge() {
+                const grid = document.getElementById("knowledgeGrid");
+                const countPill = document.getElementById("knowledgeCountPill");
+                const searchEl = document.getElementById("knowledgeSearchInput");
+
+                if (searchEl && searchEl.value !== state.search) {
+                    searchEl.value = state.search || "";
+                }
+
+                document.querySelectorAll(".chip-btn[data-kfilter]").forEach(function (btn) {
+                    btn.classList.toggle("is-active", btn.getAttribute("data-kfilter") === state.filter);
+                });
+
+                const q = String(state.search || "").trim().toLowerCase();
+                const items = state.knowledge.filter(function (k) {
+                    const catMatch = state.filter === "ALL" || k.category === state.filter;
+                    if (!catMatch) return false;
+                    if (!q) return true;
+                    return (k.id + " " + k.title + " " + k.category + " " + k.meta + " " + k.body).toLowerCase().indexOf(q) !== -1;
+                });
+
+                if (countPill) {
+                    countPill.textContent = items.length + " / " + state.knowledge.length + " หัวข้อ";
+                }
+
+                if (!grid) return;
+                if (!items.length) {
+                    grid.innerHTML =
+                        '<div class="sub-3d" style="grid-column:1/-1;text-align:center;">' +
+                            '<div class="h3-card">ไม่พบหัวข้อที่ตรงกับคำค้นหา</div>' +
+                            '<p class="p-muted" style="margin-top:4px;">ลองเปลี่ยนคำค้นหาหรือเลือก "ทั้งหมด (62)"</p>' +
+                        '</div>';
+                    return;
+                }
+
+                grid.innerHTML = items.map(function (k) {
+                    return (
+                        '<article class="k-card">' +
+                            '<div style="display:flex;flex-direction:column;gap:9px;">' +
+                                '<div class="row-between">' +
+                                    '<span class="pill pill-purple">' + esc(k.category) + '</span>' +
+                                    '<span class="pill pill-gold">' + esc(k.id) + '</span>' +
+                                '</div>' +
+                                '<h3 class="h3-card">' + esc(k.title) + '</h3>' +
+                                '<div class="k-subtag">' + esc(k.meta) + '</div>' +
+                                '<p class="p-soft" style="font-size:0.89rem;">' + esc(k.body) + '</p>' +
+                            '</div>' +
+                            '<div class="row-between" style="padding-top:8px;border-top:1px solid rgba(168,85,247,0.18);">' +
+                                '<button type="button" class="btn btn-purple btn-sm" data-action="open-k" data-kid="' + esc(k.id) + '" onclick="window.pmOpenKnowledge(\'' + esc(k.id) + '\')">📖 ดูรายละเอียด</button>' +
+                                '<button type="button" class="btn btn-ghost btn-sm" data-action="ask-k-ai" data-kid="' + esc(k.id) + '" onclick="window.pmAskKnowledgeAi(\'' + esc(k.id) + '\')">✨ ถาม AI</button>' +
+                            '</div>' +
+                        '</article>'
+                    );
+                }).join("");
+            }
+
+            // =========================================================================
+            // 7. QUIZ (60s BLITZ), 3D FLASHCARDS & GEMINI AI CHAT
+            // =========================================================================
+            function renderQuiz() {
+                const qObj = QUIZ_BANK[state.quizIndex % QUIZ_BANK.length];
+                const scorePill = document.getElementById("quizScorePill");
+                const timerPill = document.getElementById("quizTimerPill");
+                const catPill = document.getElementById("quizCatPill");
+                const idxText = document.getElementById("quizIndexText");
+                const qText = document.getElementById("quizQuestionText");
+                const optBox = document.getElementById("quizOptionsBox");
+                const fbBox = document.getElementById("quizFeedbackBox");
+
+                if (scorePill) scorePill.textContent = "คะแนน: " + state.quizScore;
+                if (timerPill) timerPill.textContent = state.blitzActive ? "⏱️ 60s Blitz: " + state.blitzLeft + "s" : "โหมดปกติ";
+                if (catPill) catPill.textContent = qObj.cat;
+                if (idxText) idxText.textContent = "ข้อที่ " + ((state.quizIndex % QUIZ_BANK.length) + 1) + " / " + QUIZ_BANK.length;
+                if (qText) qText.textContent = qObj.q;
+                if (fbBox) fbBox.classList.add("hidden");
+
+                if (optBox) {
+                    optBox.innerHTML = qObj.options.map(function (opt, idx) {
+                        return '<button type="button" class="option-btn" data-action="quiz-ans" data-opt="' + idx + '" onclick="window.pmAnswerQuiz(' + idx + ')">' + esc(opt) + '</button>';
+                    }).join("");
+                }
+            }
+
+            function answerQuiz(idx) {
+                const qObj = QUIZ_BANK[state.quizIndex % QUIZ_BANK.length];
+                const optBox = document.getElementById("quizOptionsBox");
+                const fbBox = document.getElementById("quizFeedbackBox");
+                const ok = Number(idx) === qObj.answer;
+
+                if (optBox) {
+                    optBox.querySelectorAll(".option-btn").forEach(function (btn, i) {
+                        btn.classList.remove("is-correct", "is-wrong");
+                        if (i === qObj.answer) btn.classList.add("is-correct");
+                        else if (i === Number(idx) && !ok) btn.classList.add("is-wrong");
+                    });
+                }
+
+                if (ok) {
+                    state.quizScore += state.blitzActive ? 20 : 10;
+                    addXp(state.blitzActive ? 30 : 15, "ตอบควิซถูกต้อง");
+                } else {
+                    showToast("ยังไม่ถูก ลองอ่านคำอธิบายด้านล่าง");
+                }
+
+                if (fbBox) {
+                    fbBox.classList.remove("hidden");
+                    fbBox.innerHTML =
+                        '<div style="font-weight:700;color:' + (ok ? "#6ee7b7" : "#fda4af") + ';">' +
+                            (ok ? "✅ ถูกต้อง! รับ XP เรียบร้อย" : "❌ คำตอบที่ถูกต้องคือ: " + esc(qObj.options[qObj.answer])) +
+                        '</div>' +
+                        '<p class="p-soft" style="margin-top:6px;">' + esc(qObj.explain) + '</p>';
+                }
+
+                const scorePill = document.getElementById("quizScorePill");
+                if (scorePill) scorePill.textContent = "คะแนน: " + state.quizScore;
+                persistState();
+            }
+
+            function startBlitz() {
+                openTab("quiz");
+                state.blitzActive = true;
+                state.blitzLeft = 60;
+                state.quizIndex = 0;
+                renderQuiz();
+                if (blitzInterval) clearInterval(blitzInterval);
+                blitzInterval = setInterval(function () {
+                    if (!state.blitzActive) {
+                        clearInterval(blitzInterval);
+                        return;
+                    }
+                    state.blitzLeft -= 1;
+                    const tPill = document.getElementById("quizTimerPill");
+                    if (tPill) tPill.textContent = "⏱️ 60s Blitz: " + Math.max(0, state.blitzLeft) + "s";
+                    if (state.blitzLeft <= 0) {
+                        state.blitzActive = false;
+                        clearInterval(blitzInterval);
+                        renderQuiz();
+                        showToast("หมดเวลา 60s Blitz! คะแนนรวม " + state.quizScore);
+                    }
+                }, 1000);
+                recordBanner("เริ่มควิซ 60s Blitz");
+                showToast("เริ่มโหมดควิซความเร็วสูง 60s Blitz!");
+            }
+
+            function renderFlashcard() {
+                const box = document.getElementById("flashCardBox");
+                const pill = document.getElementById("flashCounterPill");
+                const idx = Math.abs(Number(state.flashIndex) || 0) % FLASHCARDS.length;
+                const card = FLASHCARDS[idx];
+
+                if (pill) pill.textContent = "การ์ด " + (idx + 1) + " / " + FLASHCARDS.length;
+                if (!box) return;
+
+                box.classList.toggle("is-flipped", Boolean(state.flashFlipped));
+                box.innerHTML =
+                    '<div class="row-between">' +
+                        '<span class="pill pill-gold">' + esc(card.cat) + '</span>' +
+                        '<span class="pill pill-cyan">' + (state.flashFlipped ? "ด้านคำอธิบาย" : "ด้านหัวข้อ") + '</span>' +
+                    '</div>' +
+                    '<div class="h2-sec" style="font-size:1.38rem;color:#ffffff;">' + esc(card.front) + '</div>' +
+                    (state.flashFlipped
+                        ? '<p class="p-soft" style="font-size:1.02rem;color:#fef08a;">' + esc(card.back) + '</p>'
+                        : '<p class="p-muted">กดปุ่ม "พลิกการ์ด" เพื่อดูคำอธิบายเชิงลึก</p>');
+            }
+
+            function renderAiMessages() {
+                const box = document.getElementById("aiChatBox");
+                if (!box) return;
+                box.innerHTML = state.aiMessages.map(function (m) {
+                    return '<div class="msg-item ' + (m.sender === "user" ? "msg-user" : "msg-ai") + '">' + esc(m.text) + '</div>';
+                }).join("");
+                box.scrollTop = box.scrollHeight;
+            }
+
+            function replyAi(prompt) {
+                const q = String(prompt || "").trim();
+                const ql = q.toLowerCase();
+                if (ql.indexOf("ร่างหนังสือ") !== -1 || ql.indexOf("ร่างบันทึก") !== -1) {
+                    return "ตัวอย่างร่างข้อความราชการ:\nเรื่อง ขอส่งมอบข้อมูลและเอกสารประกอบการพิจารณา\nเรียน ผู้เกี่ยวข้อง\nด้วยหน่วยงานได้ตรวจสอบความถูกต้องของข้อมูลและเอกสารเรียบร้อยแล้ว จึงเรียนมาเพื่อโปรดพิจารณาและดำเนินการในส่วนที่เกี่ยวข้องต่อไป";
+                }
+                const matches = state.knowledge.filter(function (k) {
+                    return (
+                        k.title.toLowerCase().indexOf(ql) !== -1 ||
+                        k.category.toLowerCase().indexOf(ql) !== -1 ||
+                        k.body.toLowerCase().indexOf(ql) !== -1 ||
+                        ql.split(/\s+/).some(function (w) {
+                            return w.length >= 2 && (k.title.toLowerCase().indexOf(w) !== -1 || k.body.toLowerCase().indexOf(w) !== -1);
+                        })
+                    );
+                });
+                if (matches.length) {
+                    return matches.slice(0, 2).map(function (m) {
+                        return "• [" + m.category + "] " + m.title + "\n(" + m.meta + ")\n" + m.body;
+                    }).join("\n\n");
+                }
+                return "จากการค้นหาในคลังความรู้ 62 หัวข้อของ PURPLE MIND 3D ยังไม่พบคำตรงตัวสำหรับ \"" + q + "\" ลองระบุคำสำคัญเช่น เสวย, พระเนตร, มาตรา 288, มาตรา 334, Binary Search, Confirmation Bias หรือ พีทาโกรัส ได้เลยครับ";
+            }
+
+            // =========================================================================
+            // 8. RECRUITMENT & BUG INBOX RENDERERS
+            // =========================================================================
+            function renderRecruitment() {
+                const admPill = document.getElementById("recruitAdminPill");
+                const offPill = document.getElementById("recruitOfficerPill");
+                if (admPill) {
+                    admPill.textContent = "แอดมิน: " + (state.recruitOpen.admin ? "เปิดรับสมัคร" : "ปิดรับสมัคร");
+                    admPill.className = "pill " + (state.recruitOpen.admin ? "pill-emerald" : "pill-rose");
+                }
+                if (offPill) {
+                    offPill.textContent = "เจ้าหน้าที่ธุรการ: " + (state.recruitOpen.officer ? "เปิดรับสมัคร" : "ปิดรับสมัคร");
+                    offPill.className = "pill " + (state.recruitOpen.officer ? "pill-emerald" : "pill-rose");
+                }
+
+                const listEl = document.getElementById("publicAppList");
+                const qInput = document.getElementById("appSearchInput");
+                const q = qInput ? qInput.value.trim().toLowerCase() : "";
+                if (!listEl) return;
+
+                const filtered = state.applications.filter(function (a) {
+                    return !q || a.name.toLowerCase().indexOf(q) !== -1 || a.position.toLowerCase().indexOf(q) !== -1;
+                });
+
+                if (!filtered.length) {
+                    listEl.innerHTML = '<div class="p-muted">ไม่พบข้อมูลใบสมัครที่ค้นหา</div>';
+                    return;
+                }
+
+                listEl.innerHTML = filtered.map(function (a) {
+                    const cls = a.status === "อนุมัติแล้ว" ? "pill-emerald" : a.status === "ไม่ผ่านการคัดเลือก" ? "pill-rose" : "pill-gold";
+                    return (
+                        '<div class="item-row">' +
+                            '<div class="row-between">' +
+                                '<span style="font-weight:700;">' + esc(a.name) + ' • ' + esc(a.position) + '</span>' +
+                                '<span class="pill ' + cls + '">' + esc(a.status) + '</span>' +
+                            '</div>' +
+                            '<div class="p-muted">ติดต่อ: ' + esc(a.contact) + ' • ' + esc(a.time) + '</div>' +
+                        '</div>'
+                    );
+                }).join("");
+            }
+
+            function renderBugs() {
+                const box = document.getElementById("publicBugList");
+                if (!box) return;
+                if (!state.bugs.length) {
+                    box.innerHTML = '<div class="p-muted">ยังไม่มีรายการแจ้งบัค</div>';
+                    return;
+                }
+                box.innerHTML = state.bugs.map(function (b) {
+                    const cls = b.status === "แก้ไขแล้ว" ? "pill-emerald" : "pill-rose";
+                    return (
+                        '<div class="item-row">' +
+                            '<div class="row-between">' +
+                                '<span class="pill ' + cls + '">' + esc(b.status) + '</span>' +
+                                '<span class="p-muted">' + esc(b.time) + '</span>' +
+                            '</div>' +
+                            '<div style="font-weight:700;">' + esc(b.sender) + ' • ' + esc(b.category) + '</div>' +
+                            '<div class="p-soft">' + esc(b.message) + '</div>' +
+                        '</div>'
+                    );
+                }).join("");
+            }
+
+            // =========================================================================
+            // 9. ROLE COMMAND MENUS & WORKSPACES
+            //    เจ้าหน้าที่ธุรการ: Clerical focus ONLY (no rank/level/XP controls)
+            // =========================================================================
+            function collectCheckedRecipients() {
+                const box = document.getElementById("mgrCheckedMembers");
+                if (!box) return [];
+                const ids = [];
+                box.querySelectorAll('input[type="checkbox"][data-mid]:checked').forEach(function (cb) {
+                    ids.push(cb.getAttribute("data-mid"));
+                });
+                return ids;
+            }
+
+            function buildRoleViewHtml(role) {
+                const pendingApps = state.applications.filter(function (a) { return a.status === "รอตรวจสอบ"; }).length;
+                const openBugs = state.bugs.filter(function (b) { return b.status !== "แก้ไขแล้ว"; }).length;
+
+                const docActionRow =
+                    '<div class="row-gap">' +
+                        '<button type="button" class="btn btn-gold btn-sm" data-action="open-doc" onclick="window.pmOpenDocModal()">🖼️ สร้างเอกสาร 1080×1350 PNG</button>' +
+                    '</div>';
+
+                const appRows = state.applications.map(function (a) {
+                    const cls = a.status === "อนุมัติแล้ว" ? "pill-emerald" : a.status === "ไม่ผ่านการคัดเลือก" ? "pill-rose" : "pill-gold";
+                    return (
+                        '<div class="item-row">' +
+                            '<div class="row-between">' +
+                                '<span style="font-weight:700;">' + esc(a.name) + ' (' + esc(a.position) + ')</span>' +
+                                '<span class="pill ' + cls + '">' + esc(a.status) + '</span>' +
+                            '</div>' +
+                            '<div class="p-muted">ติดต่อ: ' + esc(a.contact) + ' • ' + esc(a.note) + '</div>' +
+                            '<div class="row-gap">' +
+                                '<button type="button" class="btn btn-gold btn-sm" data-action="app-status" data-appid="' + esc(a.id) + '" data-st="อนุมัติแล้ว" onclick="window.pmSetAppStatus(\'' + esc(a.id) + '\',\'อนุมัติแล้ว\')">อนุมัติ</button>' +
+                                '<button type="button" class="btn btn-ghost btn-sm" data-action="app-status" data-appid="' + esc(a.id) + '" data-st="ไม่ผ่านการคัดเลือก" onclick="window.pmSetAppStatus(\'' + esc(a.id) + '\',\'ไม่ผ่านการคัดเลือก\')">ไม่ผ่าน</button>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join("") || '<div class="p-muted">ไม่มีใบสมัครในระบบ</div>';
+
+                const bugRows = state.bugs.map(function (b) {
+                    const cls = b.status === "แก้ไขแล้ว" ? "pill-emerald" : "pill-rose";
+                    return (
+                        '<div class="item-row">' +
+                            '<div class="row-between">' +
+                                '<span class="pill ' + cls + '">' + esc(b.status) + '</span>' +
+                                '<span class="p-muted">' + esc(b.time) + '</span>' +
+                            '</div>' +
+                            '<div style="font-weight:700;">' + esc(b.sender) + ' • ' + esc(b.category) + '</div>' +
+                            '<div class="p-soft">' + esc(b.message) + '</div>' +
+                            (b.status !== "แก้ไขแล้ว"
+                                ? '<div><button type="button" class="btn btn-gold btn-sm" data-action="fix-bug" data-bugid="' + esc(b.id) + '" onclick="window.pmResolveBug(\'' + esc(b.id) + '\')">ทำเครื่องหมายแก้ไขแล้ว</button></div>'
+                                : '') +
+                        '</div>'
+                    );
+                }).join("");
+
+                // Dedicated clerical-only view for เจ้าหน้าที่ธุรการ (no rank, level, or XP granting)
+                if (role === "officer") {
+                    const logFilter = state.officerLogFilter || "ALL";
+                    const logQuery = String(state.officerLogSearch || "").trim().toLowerCase();
+                    const visibleLogs = state.officerLogs.filter(function (l) {
+                        const stOk = logFilter === "ALL" || l.status === logFilter;
+                        if (!stOk) return false;
+                        if (!logQuery) return true;
+                        return (l.text + " " + l.status + " " + l.time).toLowerCase().indexOf(logQuery) !== -1;
+                    });
+
+                    const logHtml = visibleLogs.map(function (l) {
+                        const nextStatus = l.status === "รอตรวจ" ? "เสร็จสิ้น" : l.status === "เสร็จสิ้น" ? "ส่งแล้ว" : "รอตรวจ";
+                        const stPill = l.status === "เสร็จสิ้น" || l.status === "ส่งแล้ว" ? "pill-emerald" : "pill-gold";
+                        return (
+                            '<div class="item-row">' +
+                                '<div class="row-between">' +
+                                    '<span class="pill ' + stPill + '">' + esc(l.status) + '</span>' +
+                                    '<span class="p-muted">' + esc(l.time) + '</span>' +
+                                '</div>' +
+                                '<div class="p-soft">' + esc(l.text) + '</div>' +
+                                '<div class="row-gap">' +
+                                    '<button type="button" class="btn btn-cyan btn-sm" data-action="cycle-olog" data-olid="' + esc(l.id) + '" data-next="' + esc(nextStatus) + '" onclick="window.pmCycleOlog(\'' + esc(l.id) + '\',\'' + esc(nextStatus) + '\')">เปลี่ยนเป็น: ' + esc(nextStatus) + '</button>' +
+                                    '<button type="button" class="btn btn-danger btn-sm" data-action="del-olog" data-olid="' + esc(l.id) + '" onclick="window.pmDelOlog(\'' + esc(l.id) + '\')">ลบ</button>' +
+                                '</div>' +
+                            '</div>'
+                        );
+                    }).join("") || '<div class="p-muted">ไม่พบบันทึกงานธุรการที่ตรงเงื่อนไข</div>';
+
+                    const checkDone = state.officerChecklist.filter(function (c) { return c.done; }).length;
+                    const checkHtml = state.officerChecklist.map(function (c) {
+                        return (
+                            '<div class="item-row">' +
+                                '<div class="row-between">' +
+                                    '<span style="font-weight:700;color:' + (c.done ? "#6ee7b7" : "#f8f5ff") + ';">' + (c.done ? "☑ " : "☐ ") + esc(c.label) + '</span>' +
+                                    '<button type="button" class="btn ' + (c.done ? "btn-ghost" : "btn-gold") + ' btn-sm" data-action="toggle-check" data-ckid="' + esc(c.id) + '" onclick="window.pmToggleCheck(\'' + esc(c.id) + '\')">' + (c.done ? "ยกเลิก" : "เสร็จแล้ว") + '</button>' +
+                                '</div>' +
+                            '</div>'
+                        );
+                    }).join("");
+
+                    return (
+                        '<div class="row-between">' +
+                            '<div><span class="pill pill-purple">📋 CLERICAL OFFICER</span><h2 class="h2-sec" style="margin-top:4px;">เมนูและพื้นที่ปฏิบัติการเจ้าหน้าที่ธุรการ</h2></div>' +
+                            '<div class="row-gap">' +
+                                '<button type="button" class="btn btn-gold btn-sm" data-action="open-doc" onclick="window.pmOpenDocModal()">🖼️ สร้างเอกสาร 1080×1350 PNG</button>' +
+                                '<button type="button" class="btn btn-ghost btn-sm" data-action="copy-ologs" onclick="window.pmCopyOlogs()">📋 คัดลอกสรุปงาน</button>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="grid-3">' +
+                            '<div class="sub-3d"><div class="p-muted">บันทึกงานธุรการ</div><div class="h2-sec" style="color:#e9d5ff;">' + state.officerLogs.length + ' รายการ</div></div>' +
+                            '<div class="sub-3d"><div class="p-muted">งานเสร็จสิ้น / ส่งแล้ว</div><div class="h2-sec" style="color:#6ee7b7;">' + state.officerLogs.filter(function (x) { return x.status === "เสร็จสิ้น" || x.status === "ส่งแล้ว"; }).length + ' รายการ</div></div>' +
+                            '<div class="sub-3d"><div class="p-muted">เช็กลิสต์ประจำวัน</div><div class="h2-sec" style="color:#a5f3fc;">' + checkDone + ' / ' + state.officerChecklist.length + '</div></div>' +
+                        '</div>' +
+                        '<div class="sub-3d" style="display:flex;flex-direction:column;gap:10px;">' +
+                            '<div class="h3-card">📄 เทมเพลตเอกสารราชการ (1080×1350 PNG)</div>' +
+                            '<div class="row-gap">' +
+                                '<button type="button" class="btn btn-purple btn-sm" data-action="doc-tpl" data-tpl="official" onclick="window.pmApplyDocTemplate(\'official\')">📜 หนังสือราชการ</button>' +
+                                '<button type="button" class="btn btn-cyan btn-sm" data-action="doc-tpl" data-tpl="memo" onclick="window.pmApplyDocTemplate(\'memo\')">📝 บันทึกข้อความ</button>' +
+                                '<button type="button" class="btn btn-gold btn-sm" data-action="doc-tpl" data-tpl="certificate" onclick="window.pmApplyDocTemplate(\'certificate\')">🏅 ใบรับรอง</button>' +
+                                '<button type="button" class="btn btn-ghost btn-sm" data-action="doc-tpl" data-tpl="summary" onclick="window.pmApplyDocTemplate(\'summary\')">📊 สรุปผลราชการ</button>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="grid-2">' +
+                            '<div class="sub-3d" style="display:flex;flex-direction:column;gap:10px;">' +
+                                '<div class="h3-card">🗂️ บันทึกงานธุรการ &amp; สถานะเอกสาร</div>' +
+                                '<div class="grid-2">' +
+                                    '<input id="newOlogText" type="text" class="input-3d" placeholder="รายละเอียดงานเอกสาร / เลขที่หนังสือ..." />' +
+                                    '<select id="newOlogStatus" class="select-3d">' +
+                                        '<option value="เสร็จสิ้น">เสร็จสิ้น</option>' +
+                                        '<option value="รอตรวจ">รอตรวจ</option>' +
+                                        '<option value="ส่งแล้ว">ส่งแล้ว</option>' +
+                                    '</select>' +
+                                '</div>' +
+                                '<button type="button" class="btn btn-purple btn-sm" data-action="add-olog" onclick="window.pmAddOlog()">เพิ่มบันทึกงานธุรการ</button>' +
+                                '<div class="chip-row">' +
+                                    '<button type="button" class="chip-btn ' + (logFilter === "ALL" ? "is-active" : "") + '" data-action="filter-olog" data-f="ALL" onclick="window.pmFilterOlog(\'ALL\')">ทั้งหมด</button>' +
+                                    '<button type="button" class="chip-btn ' + (logFilter === "เสร็จสิ้น" ? "is-active" : "") + '" data-action="filter-olog" data-f="เสร็จสิ้น" onclick="window.pmFilterOlog(\'เสร็จสิ้น\')">เสร็จสิ้น</button>' +
+                                    '<button type="button" class="chip-btn ' + (logFilter === "รอตรวจ" ? "is-active" : "") + '" data-action="filter-olog" data-f="รอตรวจ" onclick="window.pmFilterOlog(\'รอตรวจ\')">รอตรวจ</button>' +
+                                    '<button type="button" class="chip-btn ' + (logFilter === "ส่งแล้ว" ? "is-active" : "") + '" data-action="filter-olog" data-f="ส่งแล้ว" onclick="window.pmFilterOlog(\'ส่งแล้ว\')">ส่งแล้ว</button>' +
+                                '</div>' +
+                                '<input id="searchOlogInput" type="search" class="input-3d" value="' + esc(state.officerLogSearch) + '" placeholder="ค้นหารายการบันทึกงานธุรการ..." />' +
+                                '<div style="display:flex;flex-direction:column;gap:8px;max-height:250px;overflow-y:auto;">' + logHtml + '</div>' +
+                            '</div>' +
+                            '<div class="sub-3d" style="display:flex;flex-direction:column;gap:10px;">' +
+                                '<div class="row-between"><span class="h3-card">✅ เช็กลิสต์งานธุรการประจำวัน</span><span class="pill pill-cyan">' + checkDone + ' / ' + state.officerChecklist.length + ' เสร็จแล้ว</span></div>' +
+                                '<div style="display:flex;flex-direction:column;gap:8px;">' + checkHtml + '</div>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }
+
+                const memberOpts = state.members.map(function (m) {
+                    const md = getMemberRank(m);
+                    return '<option value="' + esc(m.id) + '">' + esc(m.name) + ' (Lv.' + md.level + ' • ' + esc(md.title) + ' • ' + md.xp + ' XP)</option>';
+                }).join("");
+
+                const checkedList = state.members.map(function (m) {
+                    const md = getMemberRank(m);
+                    return (
+                        '<label class="item-row" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;">' +
+                            '<span style="display:flex;align-items:center;gap:8px;font-weight:700;">' +
+                                '<input type="checkbox" data-mid="' + esc(m.id) + '" style="width:16px;height:16px;accent-color:#facc15;" />' +
+                                '<span>' + md.roleIcon + ' ' + esc(m.name) + '</span>' +
+                            '</span>' +
+                            '<span class="pill pill-gold">Lv.' + md.level + ' • ' + md.xp + ' XP</span>' +
+                        '</label>'
+                    );
+                }).join("");
+
+                const memberGrantCard =
+                    '<div class="sub-3d" style="display:flex;flex-direction:column;gap:10px;border-color:rgba(250,204,21,0.38);">' +
+                        '<div class="h3-card">🎁 มอบยศ เลเวล XP หรือฉายาให้คนอื่น / หลายคน</div>' +
+                        '<div class="grid-2">' +
+                            '<select id="mgrMemberSelect" class="select-3d">' +
+                                '<option value="">-- เลือกบุคคลที่มีอยู่ หรือพิมพ์ชื่อใหม่ด้านขวา --</option>' +
+                                memberOpts +
+                            '</select>' +
+                            '<input id="mgrNewMemberName" type="text" class="input-3d" placeholder="พิมพ์ชื่อบุคคลใหม่ที่ต้องการมอบยศ..." />' +
+                        '</div>' +
+                        '<div class="grid-3">' +
+                            '<select id="mgrMemberRole" class="select-3d">' +
+                                '<option value="guest">สายผู้ใช้งานทั่วไป</option>' +
+                                '<option value="officer">สายเจ้าหน้าที่ธุรการ</option>' +
+                                '<option value="admin">สายแอดมิน</option>' +
+                                '<option value="assistant">สายผู้ช่วยผู้บริหาร</option>' +
+                                '<option value="owner">สายผู้บริหารสูงสุด</option>' +
+                            '</select>' +
+                            '<input id="mgrMemberXp" type="number" class="input-3d" value="200" placeholder="จำนวน XP ที่มอบ" />' +
+                            '<input id="mgrMemberTitle" type="text" class="input-3d" placeholder="ยศ/ฉายาที่มอบให้คนอื่น..." />' +
+                        '</div>' +
+                        '<div class="row-gap">' +
+                            '<button type="button" class="btn btn-gold btn-sm" data-action="grant-member" data-mode="xp" onclick="window.pmGrantToOthers(\'xp\')">มอบ XP ให้บุคคล/ที่ติ๊ก</button>' +
+                            '<button type="button" class="btn btn-cyan btn-sm" data-action="grant-member" data-mode="level" onclick="window.pmGrantToOthers(\'level\')">+1 เลเวลให้บุคคล/ที่ติ๊ก</button>' +
+                            '<button type="button" class="btn btn-purple btn-sm" data-action="grant-member" data-mode="rank" onclick="window.pmGrantToOthers(\'rank\')">มอบยศ &amp; สายให้บุคคล/ที่ติ๊ก</button>' +
+                        '</div>' +
+                        '<div>' +
+                            '<div class="p-muted" style="margin-bottom:6px;">เลือกหลายรายชื่อพร้อมกัน (ติ๊กได้หลายคน):</div>' +
+                            '<div id="mgrCheckedMembers" style="display:flex;flex-direction:column;gap:6px;max-height:165px;overflow-y:auto;">' + checkedList + '</div>' +
+                        '</div>' +
+                    '</div>';
+
+                if (role === "owner") {
+                    const roleMatrix = ROLES.map(function (r) {
+                        const d = getRoleRank(r);
+                        return (
+                            '<div class="sub-3d" style="display:flex;flex-direction:column;gap:6px;">' +
+                                '<div class="row-between">' +
+                                    '<span class="pill pill-purple">' + d.roleIcon + ' ' + esc(d.roleName) + '</span>' +
+                                    '<span class="pill pill-gold">Lv.' + d.level + ' • ' + d.xp + ' XP</span>' +
+                                '</div>' +
+                                '<div style="font-weight:700;">' + esc(d.title) + '</div>' +
+                                '<div class="xp-track"><div class="xp-fill" style="width:' + d.pct + '%;"></div></div>' +
+                            '</div>'
+                        );
+                    }).join("");
+
+                    const memberCards = state.members.map(function (m) {
+                        const md = getMemberRank(m);
+                        return (
+                            '<div class="sub-3d" style="display:flex;flex-direction:column;gap:7px;">' +
+                                '<div class="row-between">' +
+                                    '<span style="font-weight:800;">' + md.roleIcon + ' ' + esc(m.name) + '</span>' +
+                                    '<span class="pill pill-gold">Lv.' + md.level + ' • ' + md.xp + ' XP</span>' +
+                                '</div>' +
+                                '<div class="row-gap">' +
+                                    '<span class="pill pill-purple">' + esc(md.title) + '</span>' +
+                                    '<span class="pill pill-cyan">สาย: ' + esc(md.roleName) + '</span>' +
+                                '</div>' +
+                                '<div class="xp-track"><div class="xp-fill" style="width:' + md.pct + '%;"></div></div>' +
+                                '<div class="row-gap">' +
+                                    '<button type="button" class="btn btn-gold btn-sm" onclick="window.pmQuickMemberXp(\'' + esc(m.id) + '\',100)">+100 XP</button>' +
+                                    '<button type="button" class="btn btn-cyan btn-sm" onclick="window.pmQuickMemberLevel(\'' + esc(m.id) + '\')">+1 เลเวล</button>' +
+                                    '<button type="button" class="btn btn-danger btn-sm" onclick="window.pmRemoveMember(\'' + esc(m.id) + '\')">ลบรายชื่อ</button>' +
+                                '</div>' +
+                            '</div>'
+                        );
+                    }).join("");
+
+                    return (
+                        '<div class="row-between">' +
+                            '<div><span class="pill pill-gold">👑 SUPREME DIRECTOR</span><h2 class="h2-sec" style="margin-top:4px;">เมนูและพื้นที่ปฏิบัติการผู้บริหารสูงสุด</h2></div>' +
+                            docActionRow +
+                        '</div>' +
+                        '<div class="grid-3">' +
+                            '<div class="sub-3d"><div class="p-muted">ผู้เข้าชมทั้งหมด</div><div class="h2-sec" style="color:#fde047;">' + state.visitors + '</div></div>' +
+                            '<div class="sub-3d"><div class="p-muted">คลังความรู้ทั้งหมด</div><div class="h2-sec" style="color:#e9d5ff;">' + state.knowledge.length + ' หัวข้อ</div></div>' +
+                            '<div class="sub-3d"><div class="p-muted">ใบสมัครรอตรวจ / บัคค้าง</div><div class="h2-sec" style="color:#a5f3fc;">' + pendingApps + ' / ' + openBugs + '</div></div>' +
+                        '</div>' +
+                        '<div class="rank-box">' + buildRankCardHtml("owner") + '</div>' +
+                        '<div class="sub-3d" style="display:flex;flex-direction:column;gap:12px;">' +
+                            '<div class="h3-card">🏅 จัดการยศ เลเวล และ XP ทุกบทบาท</div>' +
+                            '<div class="grid-3">' +
+                                '<select id="mgrRoleSelect" class="select-3d">' +
+                                    '<option value="guest">ผู้ใช้งานทั่วไป</option>' +
+                                    '<option value="officer">เจ้าหน้าที่ธุรการ</option>' +
+                                    '<option value="admin">แอดมิน</option>' +
+                                    '<option value="assistant">ผู้ช่วยผู้บริหาร</option>' +
+                                    '<option value="owner">ผู้บริหารสูงสุด</option>' +
+                                '</select>' +
+                                '<input id="mgrXpInput" type="number" class="input-3d" value="150" placeholder="จำนวน XP" />' +
+                                '<input id="mgrTitleInput" type="text" class="input-3d" placeholder="ยศ/ฉายาพิเศษ (เว้นว่างใช้ตามเลเวล)" />' +
+                            '</div>' +
+                            '<div class="row-gap">' +
+                                '<button type="button" class="btn btn-gold btn-sm" onclick="window.pmMgrGrantXp()">ปรับแต้ม XP บทบาท</button>' +
+                                '<button type="button" class="btn btn-cyan btn-sm" onclick="window.pmMgrLevelUp()">+1 เลเวลบทบาททันที</button>' +
+                                '<button type="button" class="btn btn-purple btn-sm" onclick="window.pmMgrSaveTitle()">บันทึกยศพิเศษบทบาท</button>' +
+                            '</div>' +
+                            '<div class="grid-2">' + roleMatrix + '</div>' +
+                            memberGrantCard +
+                            '<div class="grid-2">' + memberCards + '</div>' +
+                        '</div>' +
+                        '<div class="sub-3d" style="display:flex;flex-direction:column;gap:10px;">' +
+                            '<div class="h3-card">📢 ประกาศระบบ &amp; ตั้งค่าระบบ</div>' +
+                            '<input id="mgrAnnInput" type="text" class="input-3d" value="' + esc(state.announcement) + '" placeholder="ข้อความประกาศบนแถบด้านบน (เว้นว่างเพื่อซ่อน)" />' +
+                            '<div class="row-gap">' +
+                                '<button type="button" class="btn btn-gold btn-sm" onclick="window.pmSaveAnnouncement()">บันทึกประกาศ</button>' +
+                                '<button type="button" class="btn btn-ghost btn-sm" onclick="window.pmToggleMaintenance()">สลับสถานะระบบ (' + (state.maintenance ? "ปิดปรับปรุง" : "ปกติ") + ')</button>' +
+                                '<button type="button" class="btn btn-danger btn-sm" onclick="window.pmFactoryReset()">รีเซ็ตข้อมูลระบบ</button>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="grid-2">' +
+                            '<div class="sub-3d" style="display:flex;flex-direction:column;gap:8px;">' +
+                                '<div class="row-between"><span class="h3-card">📣 อนุมัติใบสมัครทีมงาน</span><div class="row-gap"><button type="button" class="btn btn-ghost btn-sm" onclick="window.pmToggleRecruit(\'admin\')">สลับรับแอดมิน</button><button type="button" class="btn btn-ghost btn-sm" onclick="window.pmToggleRecruit(\'officer\')">สลับรับธุรการ</button></div></div>' +
+                                '<div style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;">' + appRows + '</div>' +
+                            '</div>' +
+                            '<div class="sub-3d" style="display:flex;flex-direction:column;gap:8px;">' +
+                                '<div class="h3-card">🛠️ กล่องรับเรื่องแจ้งบัค</div>' +
+                                '<div style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;">' + bugRows + '</div>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }
+
+                // Assistant or Admin workspace
+                const tag = role === "assistant" ? "🤝 EXECUTIVE ASSISTANT" : "🔐 SYSTEM ADMIN";
+                const heading = role === "assistant" ? "เมนูและพื้นที่ปฏิบัติการผู้ช่วยผู้บริหาร" : "เมนูและพื้นที่ปฏิบัติการแอดมิน";
+                return (
+                    '<div class="row-between">' +
+                        '<div><span class="pill pill-cyan">' + tag + '</span><h2 class="h2-sec" style="margin-top:4px;">' + heading + '</h2></div>' +
+                        docActionRow +
+                    '</div>' +
+                    '<div class="grid-3">' +
+                        '<div class="sub-3d"><div class="p-muted">ผู้เข้าชมทั้งหมด</div><div class="h2-sec" style="color:#fde047;">' + state.visitors + '</div></div>' +
+                        '<div class="sub-3d"><div class="p-muted">คลังความรู้ทั้งหมด</div><div class="h2-sec" style="color:#e9d5ff;">' + state.knowledge.length + ' หัวข้อ</div></div>' +
+                        '<div class="sub-3d"><div class="p-muted">ใบสมัครรอตรวจ / บัคค้าง</div><div class="h2-sec" style="color:#a5f3fc;">' + pendingApps + ' / ' + openBugs + '</div></div>' +
+                    '</div>' +
+                    '<div class="rank-box">' + buildRankCardHtml(role) + '</div>' +
+                    memberGrantCard +
+                    '<div class="grid-2">' +
+                        '<div class="sub-3d" style="display:flex;flex-direction:column;gap:8px;">' +
+                            '<div class="h3-card">📣 ตรวจสอบใบสมัครทีมงาน</div>' +
+                            '<div style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;">' + appRows + '</div>' +
+                        '</div>' +
+                        '<div class="sub-3d" style="display:flex;flex-direction:column;gap:8px;">' +
+                            '<div class="h3-card">🛠️ กล่องรับเรื่องแจ้งบัค</div>' +
+                            '<div style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;">' + bugRows + '</div>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }
+
+            function renderRoleViews() {
+                const activeRole = state.role === "guest" ? "officer" : state.role;
+                const html = buildRoleViewHtml(activeRole);
+                const wsBody = document.getElementById("roleWorkspaceBody");
+                const menuBody = document.getElementById("roleMenuBody");
+                const menuTitle = document.getElementById("roleMenuTitle");
+                const menuBadge = document.getElementById("roleMenuBadge");
+
+                if (wsBody) wsBody.innerHTML = html;
+                if (menuBody) menuBody.innerHTML = html;
+                if (menuTitle) menuTitle.textContent = ROLE_INFO[activeRole].icon + " เมนูคำสั่ง" + ROLE_INFO[activeRole].label;
+                if (menuBadge) menuBadge.textContent = ROLE_INFO[activeRole].label.toUpperCase();
+
+                const ologSearch = document.getElementById("searchOlogInput");
+                if (ologSearch) {
+                    ologSearch.addEventListener("input", function () {
+                        state.officerLogSearch = ologSearch.value;
+                        persistState();
+                        renderRoleViews();
+                    });
+                }
+            }
+
+            // =========================================================================
+            // 10. 1080×1350 CANVAS PNG EXPORT
+            // =========================================================================
+            function wrapText(ctx, text, x, y, maxW, lineH, maxLines) {
+                const paras = String(text || "").split("\n");
+                let cy = y;
+                let count = 0;
+                for (let p = 0; p < paras.length; p++) {
+                    const chars = paras[p].split("");
+                    let line = "";
+                    for (let i = 0; i < chars.length; i++) {
+                        const test = line + chars[i];
+                        if (ctx.measureText(test).width > maxW && line) {
+                            ctx.fillText(line, x, cy);
+                            cy += lineH;
+                            count += 1;
+                            if (maxLines && count >= maxLines) return cy;
+                            line = chars[i];
+                        } else {
+                            line = test;
+                        }
+                    }
+                    if (line) {
+                        ctx.fillText(line, x, cy);
+                        cy += lineH;
+                        count += 1;
+                        if (maxLines && count >= maxLines) return cy;
+                    }
+                }
+                return cy;
+            }
+
+            function syncDocForm() {
+                const d = state.docDraft;
+                const fields = {
+                    docHeaderInput: d.header,
+                    docRefInput: d.ref,
+                    docSubjectInput: d.subject,
+                    docRecipientInput: d.recipient,
+                    docBodyInput: d.body,
+                    docSignerNameInput: d.signerName,
+                    docSignerPosInput: d.signerPos,
+                    docAccentSelect: d.accent || "gold"
+                };
+                Object.keys(fields).forEach(function (id) {
+                    const el = document.getElementById(id);
+                    if (el) el.value = fields[id] || "";
+                });
+            }
+
+            function renderDocCanvas() {
+                const d = state.docDraft;
+                const hEl = document.getElementById("docHeaderInput");
+                const rEl = document.getElementById("docRefInput");
+                const sEl = document.getElementById("docSubjectInput");
+                const recEl = document.getElementById("docRecipientInput");
+                const bEl = document.getElementById("docBodyInput");
+                const snEl = document.getElementById("docSignerNameInput");
+                const spEl = document.getElementById("docSignerPosInput");
+                const acEl = document.getElementById("docAccentSelect");
+
+                if (hEl) d.header = hEl.value;
+                if (rEl) d.ref = rEl.value;
+                if (sEl) d.subject = sEl.value;
+                if (recEl) d.recipient = recEl.value;
+                if (bEl) d.body = bEl.value;
+                if (snEl) d.signerName = snEl.value;
+                if (spEl) d.signerPos = spEl.value;
+                if (acEl) d.accent = acEl.value;
+                persistState();
+
+                const canvas = document.getElementById("docCanvas");
+                if (!canvas || !canvas.getContext) return;
+                const ctx = canvas.getContext("2d");
+                const W = 1080;
+                const H = 1350;
+                const accent = d.accent === "cyan" ? "#22d3ee" : d.accent === "purple" ? "#c084fc" : "#facc15";
+
+                const grad = ctx.createLinearGradient(0, 0, W, H);
+                grad.addColorStop(0, "#15092d");
+                grad.addColorStop(0.55, "#090512");
+                grad.addColorStop(1, "#1a0b38");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                ctx.strokeStyle = accent;
+                ctx.lineWidth = 4;
+                ctx.strokeRect(42, 42, W - 84, H - 84);
+
+                ctx.strokeStyle = "rgba(168, 85, 247, 0.42)";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(58, 58, W - 116, H - 116);
+
+                ctx.fillStyle = "rgba(168, 85, 247, 0.20)";
+                ctx.fillRect(88, 88, W - 176, 66);
+                ctx.fillStyle = accent;
+                ctx.font = "800 30px 'Noto Sans Thai', 'Inter', sans-serif";
+                ctx.fillText(d.header || "PURPLE MIND 3D • เอกสารทางการ", 112, 131);
+
+                ctx.fillStyle = "#d8b4fe";
+                ctx.font = "700 28px 'Noto Sans Thai', 'Inter', sans-serif";
+                ctx.fillText("เลขที่อ้างอิง: " + (d.ref || "ที่ พม 2026/001"), 88, 212);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "800 44px 'Noto Sans Thai', 'Inter', sans-serif";
+                const afterSub = wrapText(ctx, d.subject || "เรื่อง เอกสารทางการ", 88, 282, W - 176, 58, 3);
+
+                ctx.fillStyle = "#a5f3fc";
+                ctx.font = "700 30px 'Noto Sans Thai', 'Inter', sans-serif";
+                const afterRec = wrapText(ctx, d.recipient || "เรียน ผู้เกี่ยวข้อง", 88, afterSub + 18, W - 176, 44, 2);
+
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(88, afterRec + 10);
+                ctx.lineTo(W - 88, afterRec + 10);
+                ctx.stroke();
+
+                ctx.fillStyle = "#f5f0ff";
+                ctx.font = "500 34px 'Noto Sans Thai', 'Inter', sans-serif";
+                wrapText(ctx, d.body || "", 88, afterRec + 62, W - 176, 52, 11);
+
+                ctx.fillStyle = "rgba(168, 85, 247, 0.16)";
+                ctx.fillRect(88, H - 255, W - 176, 155);
+                ctx.strokeStyle = accent;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(88, H - 255, W - 176, 155);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "700 30px 'Noto Sans Thai', 'Inter', sans-serif";
+                ctx.fillText("ลงชื่อ: " + (d.signerName || ROLE_INFO[state.role].label), 116, H - 196);
+
+                ctx.fillStyle = accent;
+                ctx.font = "600 26px 'Noto Sans Thai', 'Inter', sans-serif";
+                ctx.fillText("ตำแหน่ง: " + (d.signerPos || ROLE_INFO[state.role].label), 116, H - 148);
+
+                ctx.fillStyle = "#c4b5fd";
+                ctx.font = "600 22px 'Noto Sans Thai', 'Inter', sans-serif";
+                ctx.fillText("PURPLE MIND 3D • 1080×1350 PNG", 116, H - 102);
+            }
+
+            function exportPng() {
+                renderDocCanvas();
+                const canvas = document.getElementById("docCanvas");
+                if (!canvas) return;
+                try {
+                    const url = canvas.toDataURL("image/png");
+                    const a = document.createElement("a");
+                    a.download = "PURPLE_MIND_3D_1080x1350.png";
+                    a.href = url;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    recordBanner("ส่งออกเอกสาร PNG 1080×1350");
+                    showToast("ดาวน์โหลดเอกสาร PNG ขนาด 1080×1350 เรียบร้อยแล้ว!");
+                } catch (_e) {
+                    showToast("แสดงตัวอย่างเอกสารขนาด 1080×1350 บนหน้าจอแล้ว");
+                }
+            }
+
+            // =========================================================================
+            // 11. NAVIGATION, MODALS & PUBLIC WINDOW APIs
+            // =========================================================================
+            function closeModals() {
+                document.querySelectorAll(".pm-modal").forEach(function (m) {
+                    m.classList.remove("is-open", "open", "active");
+                });
+            }
+
+            function openModalById(id) {
+                closeModals();
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.add("is-open");
+                recordBanner("เปิดหน้าต่าง " + id);
+                if (id === "docModal") {
+                    syncDocForm();
+                    renderDocCanvas();
+                } else if (id === "roleMenuModal") {
+                    renderRoleViews();
+                }
+            }
+
+            function openTab(tabKey) {
+                const tabs = ["knowledge", "quiz", "ai", "recruit", "support", "workspace"];
+                const chosen = tabs.includes(tabKey) ? tabKey : "knowledge";
+                closeModals();
+                state.tab = chosen;
+                persistState();
+
+                tabs.forEach(function (t) {
+                    const sec = document.getElementById("tab-" + t);
+                    if (sec) sec.classList.toggle("hidden", t !== chosen);
+                });
+
+                document.querySelectorAll(".tab-btn[data-tab]").forEach(function (b) {
+                    b.classList.toggle("is-active", b.getAttribute("data-tab") === chosen);
+                });
+
+                recordBanner("เปิดแท็บ " + chosen);
+
+                if (chosen === "knowledge") renderKnowledge();
+                else if (chosen === "quiz") { renderQuiz(); renderFlashcard(); }
+                else if (chosen === "ai") renderAiMessages();
+                else if (chosen === "recruit") renderRecruitment();
+                else if (chosen === "support") renderBugs();
+                else if (chosen === "workspace") renderRoleViews();
+            }
+
+            function openRoleGate(role) {
+                const target = ROLES.includes(role) && role !== "guest" ? role : "owner";
+                recordBanner("เลือกบทบาท " + ROLE_INFO[target].label);
+                if ((ROLE_WEIGHT[state.role] || 0) >= ROLE_WEIGHT[target]) {
+                    if (ROLE_WEIGHT[state.role] < ROLE_WEIGHT[target]) {
+                        state.role = target;
+                        persistState();
+                        renderHeaderAndHero();
+                    }
+                    openModalById("roleMenuModal");
+                    return;
+                }
+                state.pendingRole = target;
+                const titleEl = document.getElementById("pinModalTitle");
+                const descEl = document.getElementById("pinModalDesc");
+                const pinInp = document.getElementById("rolePinInput");
+                if (titleEl) titleEl.textContent = ROLE_INFO[target].icon + " ยืนยันรหัสเข้าสู่สิทธิ์" + ROLE_INFO[target].label;
+                if (descEl) descEl.textContent = "กรอกรหัส PIN เพื่อเข้าสู่เมนูและพื้นที่ปฏิบัติการของ" + ROLE_INFO[target].label;
+                if (pinInp) pinInp.value = "";
+                openModalById("rolePinModal");
+                if (pinInp) {
+                    setTimeout(function () {
+                        try { pinInp.focus(); } catch (_e) {}
+                    }, 30);
+                }
+            }
+
+            function filterCategory(cat) {
+                state.filter = cat || "ALL";
+                persistState();
+                renderKnowledge();
+                recordBanner("กรองหมวดหมู่: " + state.filter);
+            }
+
+            function randomInsight() {
+                const len = state.knowledge.length || 1;
+                state.dailyIndex = (state.dailyIndex + 1 + Math.floor(Math.random() * Math.max(1, len - 1))) % len;
+                persistState();
+                renderDailyInsight();
+                addXp(5, "สุ่มเกร็ดความรู้ประจำวัน");
+                recordBanner("สุ่มเกร็ดความรู้ประจำวัน");
+            }
+
+            function openKnowledgeDetail(kid) {
+                const item = state.knowledge.find(function (k) { return k.id === kid; });
+                if (!item) return;
+                activeKnowledgeId = item.id;
+                const catEl = document.getElementById("kModalCat");
+                const codeEl = document.getElementById("kModalCode");
+                const titleEl = document.getElementById("kModalTitle");
+                const metaEl = document.getElementById("kModalMeta");
+                const bodyEl = document.getElementById("kModalBody");
+                if (catEl) catEl.textContent = item.category;
+                if (codeEl) codeEl.textContent = item.id;
+                if (titleEl) titleEl.textContent = item.title;
+                if (metaEl) metaEl.textContent = item.meta;
+                if (bodyEl) bodyEl.textContent = item.body;
+                openModalById("kDetailModal");
+            }
+
+            function askKnowledgeAi(kid) {
+                const item = state.knowledge.find(function (k) { return k.id === (kid || activeKnowledgeId); });
+                openTab("ai");
+                if (item) {
+                    state.aiMessages.push({ sender: "user", text: "อธิบายเพิ่มเติมเรื่อง " + item.title });
+                    state.aiMessages.push({ sender: "ai", text: replyAi(item.title) });
+                    persistState();
+                    renderAiMessages();
+                }
+            }
+
+            // Expose clean window helpers for inline + delegated calls
+            window.pmOpenTab = openTab;
+            window.pmOpenRoleGate = openRoleGate;
+            window.pmOpenRoleMenu = function () { openModalById("roleMenuModal"); };
+            window.pmCloseModal = function (id) {
+                if (id) {
+                    const m = document.getElementById(id);
+                    if (m) m.classList.remove("is-open", "open", "active");
+                } else {
+                    closeModals();
+                }
+            };
+            window.pmFilterCategory = filterCategory;
+            window.pmRandomInsight = randomInsight;
+            window.pmOpenKnowledge = openKnowledgeDetail;
+            window.pmAskKnowledgeAi = askKnowledgeAi;
+            window.pmAskDetailAi = function () { askKnowledgeAi(activeKnowledgeId); };
+            window.pmStartBlitz = startBlitz;
+            window.pmNextQuiz = function () {
+                state.quizIndex = (state.quizIndex + 1) % QUIZ_BANK.length;
+                persistState();
+                renderQuiz();
+            };
+            window.pmAnswerQuiz = answerQuiz;
+            window.pmPrevFlash = function () {
+                state.flashIndex = (state.flashIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+                state.flashFlipped = false;
+                persistState();
+                renderFlashcard();
+            };
+            window.pmFlipFlash = function () {
+                state.flashFlipped = !state.flashFlipped;
+                persistState();
+                renderFlashcard();
+            };
+            window.pmNextFlash = function () {
+                state.flashIndex = (state.flashIndex + 1) % FLASHCARDS.length;
+                state.flashFlipped = false;
+                persistState();
+                renderFlashcard();
+            };
+            window.pmGrantFlashXp = function () { addXp(25, "ทบทวนแฟลชการ์ดสำเร็จ"); };
+            window.pmAskAiQuick = function (p) {
+                state.aiMessages.push({ sender: "user", text: p });
+                state.aiMessages.push({ sender: "ai", text: replyAi(p) });
+                persistState();
+                renderAiMessages();
+            };
+            window.pmClearAi = function () {
+                state.aiMessages = [{ sender: "ai", text: "ล้างประวัติแชทเรียบร้อยแล้ว ถามคำถามใหม่ได้เลยครับ" }];
+                persistState();
+                renderAiMessages();
+                showToast("ล้างแชท AI แล้ว");
+            };
+            window.pmOpenDocModal = function () { openModalById("docModal"); };
+            window.pmApplyDocTemplate = function (tplKey) {
+                state.docDraft = Object.assign({}, DOC_TEMPLATES[tplKey] || DOC_TEMPLATES.official);
+                persistState();
+                openModalById("docModal");
+                showToast("โหลดเทมเพลตเอกสารเรียบร้อยแล้ว");
+            };
+            window.pmRenderDocCanvas = renderDocCanvas;
+            window.pmExportPng = exportPng;
+            window.pmOpenWorkspaceTab = function () { openTab("workspace"); };
+            window.pmLogoutRole = function () {
+                state.role = "guest";
+                persistState();
+                closeModals();
+                renderHeaderAndHero();
+                if (state.tab === "workspace") openTab("knowledge");
+                showToast("ออกจากสิทธิ์บทบาทแล้ว");
+            };
+            window.pmMgrGrantXp = function () {
+                const r = (document.getElementById("mgrRoleSelect") || {}).value || "guest";
+                const d = parseInt((document.getElementById("mgrXpInput") || {}).value || "0", 10) || 0;
+                state.profiles[r].xp = Math.max(0, state.profiles[r].xp + d);
+                persistState();
+                renderHeaderAndHero();
+                renderRoleViews();
+                showToast("อัปเดต XP ของ " + ROLE_INFO[r].label + " เป็น " + state.profiles[r].xp + " XP");
+            };
+            window.pmMgrLevelUp = function () {
+                const r = (document.getElementById("mgrRoleSelect") || {}).value || "guest";
+                const cur = getRoleRank(r);
+                const next = RANK_LEVELS.find(function (t) { return t.level === cur.level + 1; });
+                if (next) {
+                    state.profiles[r].xp = next.minXp;
+                    persistState();
+                    renderHeaderAndHero();
+                    renderRoleViews();
+                    showToast("ปรับ " + ROLE_INFO[r].label + " ขึ้นสู่ Lv." + next.level);
+                } else {
+                    showToast(ROLE_INFO[r].label + " อยู่ที่ Lv.10 สูงสุดแล้ว");
+                }
+            };
+            window.pmMgrSaveTitle = function () {
+                const r = (document.getElementById("mgrRoleSelect") || {}).value || "guest";
+                const t = ((document.getElementById("mgrTitleInput") || {}).value || "").trim();
+                state.profiles[r].customTitle = t;
+                persistState();
+                renderHeaderAndHero();
+                renderRoleViews();
+                showToast("บันทึกยศพิเศษของ " + ROLE_INFO[r].label + " แล้ว");
+            };
+            window.pmGrantToOthers = function (mode) {
+                const selId = ((document.getElementById("mgrMemberSelect") || {}).value || "").trim();
+                const newName = ((document.getElementById("mgrNewMemberName") || {}).value || "").trim();
+                const mRole = (document.getElementById("mgrMemberRole") || {}).value || "guest";
+                const xpAmt = parseInt((document.getElementById("mgrMemberXp") || {}).value || "100", 10) || 0;
+                const mTitle = ((document.getElementById("mgrMemberTitle") || {}).value || "").trim();
+
+                const ids = collectCheckedRecipients();
+                if (newName) {
+                    const created = upsertMember(newName, mRole, 50, mTitle);
+                    if (created && !ids.includes(created.id)) ids.unshift(created.id);
+                } else if (selId && !ids.includes(selId)) {
+                    ids.unshift(selId);
+                }
+
+                if (!ids.length) {
+                    showToast("เลือกบุคคล พิมพ์ชื่อใหม่ หรือติ๊กรายชื่อที่ต้องการมอบยศ");
+                    return;
+                }
+
+                const names = [];
+                ids.forEach(function (mid) {
+                    const mem = state.members.find(function (x) { return x.id === mid; });
+                    if (!mem) return;
+                    mem.role = mRole;
+                    if (mode === "xp") {
+                        mem.xp = Math.max(0, mem.xp + xpAmt);
+                    } else if (mode === "level") {
+                        const curR = getMemberRank(mem);
+                        const nextT = RANK_LEVELS.find(function (t) { return t.level === curR.level + 1; });
+                        mem.xp = nextT ? Math.max(mem.xp, nextT.minXp) : mem.xp + Math.max(120, xpAmt);
+                    } else {
+                        if (mTitle) mem.customTitle = mTitle;
+                        if (xpAmt > 0) mem.xp = Math.max(0, mem.xp + xpAmt);
+                    }
+                    names.push(mem.name);
+                });
+
+                const nInp = document.getElementById("mgrNewMemberName");
+                if (nInp) nInp.value = "";
+                persistState();
+                renderHeaderAndHero();
+                renderRoleViews();
+                showToast("มอบให้ " + names.join(", ") + " เรียบร้อยแล้ว!");
+            };
+            window.pmQuickMemberXp = function (mid, delta) {
+                const mem = state.members.find(function (x) { return x.id === mid; });
+                if (!mem) return;
+                mem.xp = Math.max(0, mem.xp + (Number(delta) || 100));
+                persistState();
+                renderHeaderAndHero();
+                renderRoleViews();
+                showToast("+" + delta + " XP ให้ " + mem.name);
+            };
+            window.pmQuickMemberLevel = function (mid) {
+                const mem = state.members.find(function (x) { return x.id === mid; });
+                if (!mem) return;
+                const curR = getMemberRank(mem);
+                const nextT = RANK_LEVELS.find(function (t) { return t.level === curR.level + 1; });
+                mem.xp = nextT ? Math.max(mem.xp, nextT.minXp) : mem.xp + 200;
+                persistState();
+                renderHeaderAndHero();
+                renderRoleViews();
+                showToast("อัปเลเวลให้ " + mem.name + " สำเร็จ!");
+            };
+            window.pmRemoveMember = function (mid) {
+                state.members = state.members.filter(function (x) { return x.id !== mid; });
+                persistState();
+                renderHeaderAndHero();
+                renderRoleViews();
+                showToast("ลบรายชื่อสมาชิกแล้ว");
+            };
+            window.pmSaveAnnouncement = function () {
+                state.announcement = ((document.getElementById("mgrAnnInput") || {}).value || "").trim();
+                persistState();
+                renderHeaderAndHero();
+                showToast("บันทึกประกาศระบบแล้ว");
+            };
+            window.pmToggleMaintenance = function () {
+                state.maintenance = !state.maintenance;
+                persistState();
+                renderHeaderAndHero();
+                renderRoleViews();
+                showToast("สถานะระบบ: " + (state.maintenance ? "ปิดปรับปรุง" : "ปกติ"));
+            };
+            window.pmFactoryReset = function () {
+                state = makeDefaultState();
+                persistState();
+                closeModals();
+                openTab("knowledge");
+                renderAllViews();
+                showToast("รีเซ็ตข้อมูลระบบกลับสู่ค่าเริ่มต้นแล้ว");
+            };
+            window.pmToggleRecruit = function (pos) {
+                if (pos === "admin" || pos === "officer") {
+                    state.recruitOpen[pos] = !state.recruitOpen[pos];
+                    persistState();
+                    renderRecruitment();
+                    showToast("สลับสถานะรับสมัครเรียบร้อยแล้ว");
+                }
+            };
+            window.pmSetAppStatus = function (appid, st) {
+                const app = state.applications.find(function (a) { return a.id === appid; });
+                if (app) {
+                    app.status = st;
+                    persistState();
+                    renderRecruitment();
+                    renderRoleViews();
+                    showToast("อัปเดตสถานะใบสมัครเป็น: " + st);
+                }
+            };
+            window.pmResolveBug = function (bugid) {
+                const b = state.bugs.find(function (x) { return x.id === bugid; });
+                if (b) {
+                    b.status = "แก้ไขแล้ว";
+                    persistState();
+                    renderBugs();
+                    renderRoleViews();
+                    showToast("ทำเครื่องหมายแก้ไขบัคแล้ว");
+                }
+            };
+            window.pmAddOlog = function () {
+                const txt = ((document.getElementById("newOlogText") || {}).value || "").trim();
+                const st = (document.getElementById("newOlogStatus") || {}).value || "เสร็จสิ้น";
+                if (!txt) {
+                    showToast("กรุณากรอกรายละเอียดงานธุรการ");
+                    return;
+                }
+                state.officerLogs.unshift({ id: "OL-" + Date.now().toString(36), time: currentClock(), status: st, text: txt });
+                persistState();
+                renderRoleViews();
+                showToast("บันทึกงานธุรการเรียบร้อยแล้ว");
+            };
+            window.pmFilterOlog = function (f) {
+                state.officerLogFilter = f || "ALL";
+                persistState();
+                renderRoleViews();
+            };
+            window.pmCycleOlog = function (olid, nextSt) {
+                const l = state.officerLogs.find(function (x) { return x.id === olid; });
+                if (l) {
+                    l.status = nextSt;
+                    persistState();
+                    renderRoleViews();
+                    showToast("อัปเดตสถานะเป็น: " + nextSt);
+                }
+            };
+            window.pmDelOlog = function (olid) {
+                state.officerLogs = state.officerLogs.filter(function (x) { return x.id !== olid; });
+                persistState();
+                renderRoleViews();
+                showToast("ลบรายการบันทึกแล้ว");
+            };
+            window.pmToggleCheck = function (ckid) {
+                const c = state.officerChecklist.find(function (x) { return x.id === ckid; });
+                if (c) {
+                    c.done = !c.done;
+                    persistState();
+                    renderRoleViews();
+                }
+            };
+            window.pmCopyOlogs = function () {
+                const lines = state.officerLogs.slice(0, 12).map(function (l, i) {
+                    return (i + 1) + ". [" + l.status + "] (" + l.time + ") " + l.text;
+                }).join("\n");
+                try {
+                    const ta = document.createElement("textarea");
+                    ta.value = "สรุปงานธุรการ PURPLE MIND 3D\n" + lines;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    showToast("คัดลอกสรุปงานธุรการแล้ว");
+                } catch (_e) {
+                    showToast("สรุปงานธุรการ " + state.officerLogs.length + " รายการ");
+                }
+            };
+
+            // =========================================================================
+            // 12. FAST DEDUPLICATED CLICK + POINTERUP + TOUCHEND BINDING & FORMS
+            // =========================================================================
+            let lastTriggerSignature = "";
+            let lastTriggerAt = 0;
+
+            function getTriggerTarget(evTarget) {
+                if (!(evTarget instanceof Element)) return null;
+                if (evTarget.closest("input, select, textarea, label")) return null;
+                return evTarget.closest("button, [data-action], [data-tab], [data-kfilter], [data-role]");
+            }
+
+            function runTriggerOnce(el, ev) {
+                if (!el || el.tagName === "INPUT" || el.tagName === "SELECT" || el.tagName === "TEXTAREA") return;
+                const sig =
+                    (el.getAttribute("data-action") || "") + "|" +
+                    (el.getAttribute("data-tab") || "") + "|" +
+                    (el.getAttribute("data-kfilter") || "") + "|" +
+                    (el.getAttribute("data-role") || "") + "|" +
+                    (el.getAttribute("data-kid") || "") + "|" +
+                    (el.getAttribute("data-tpl") || "") + "|" +
+                    (el.id || el.textContent.trim());
+                const now = Date.now();
+                if (sig === lastTriggerSignature && now - lastTriggerAt < 250) return;
+                lastTriggerSignature = sig;
+                lastTriggerAt = now;
+
+                if (ev && el.tagName === "A") ev.preventDefault();
+
+                const act = el.getAttribute("data-action");
+                if (act === "switch-tab") openTab(el.getAttribute("data-tab") || "knowledge");
+                else if (act === "open-role-gate") openRoleGate(el.getAttribute("data-role") || "owner");
+                else if (act === "filter-knowledge") filterCategory(el.getAttribute("data-kfilter") || "ALL");
+                else if (act === "random-insight") randomInsight();
+                else if (act === "open-k") openKnowledgeDetail(el.getAttribute("data-kid"));
+                else if (act === "ask-k-ai") askKnowledgeAi(el.getAttribute("data-kid"));
+                else if (act === "start-blitz") startBlitz();
+                else if (act === "open-doc") openModalById("docModal");
+                else if (act === "doc-tpl") window.pmApplyDocTemplate(el.getAttribute("data-tpl") || "official");
+                else if (act === "doc-preview") renderDocCanvas();
+                else if (act === "doc-export") exportPng();
+                else if (act === "close-modal") window.pmCloseModal(el.getAttribute("data-modal"));
+                else if (el.getAttribute("data-tab")) openTab(el.getAttribute("data-tab"));
+                else if (el.getAttribute("data-kfilter")) filterCategory(el.getAttribute("data-kfilter"));
+                else if (el.getAttribute("data-role")) openRoleGate(el.getAttribute("data-role"));
+            }
+
+            document.addEventListener("click", function (ev) {
+                if (ev.target instanceof Element && ev.target.classList.contains("pm-modal") && ev.target.classList.contains("is-open")) {
+                    ev.target.classList.remove("is-open", "open", "active");
+                    return;
+                }
+                const ctrl = getTriggerTarget(ev.target);
+                if (ctrl) runTriggerOnce(ctrl, ev);
+            });
+
+            document.addEventListener("pointerup", function (ev) {
+                if (ev.pointerType === "touch") {
+                    const ctrl = getTriggerTarget(ev.target);
+                    if (ctrl) runTriggerOnce(ctrl, ev);
+                }
+            }, { passive: true });
+
+            document.addEventListener("touchend", function (ev) {
+                const t = ev.target;
+                const ctrl = getTriggerTarget(t);
+                if (ctrl) runTriggerOnce(ctrl, ev);
+            }, { passive: true });
+
+            document.addEventListener("keydown", function (ev) {
+                if (ev.key === "Escape") closeModals();
+            });
+
+            function bindFormsAndInputs() {
+                const kSearch = document.getElementById("knowledgeSearchInput");
+                if (kSearch) {
+                    kSearch.addEventListener("input", function () {
+                        state.search = kSearch.value;
+                        persistState();
+                        renderKnowledge();
+                    });
+                }
+
+                const appSearch = document.getElementById("appSearchInput");
+                if (appSearch) {
+                    appSearch.addEventListener("input", renderRecruitment);
+                }
+
+                const pinForm = document.getElementById("rolePinForm");
+                if (pinForm) {
+                    pinForm.addEventListener("submit", function (ev) {
+                        ev.preventDefault();
+                        const target = state.pendingRole || "owner";
+                        const entered = ((document.getElementById("rolePinInput") || {}).value || "").trim();
+                        const allowed = [];
+                        if (target === "owner") allowed.push(state.pins.owner);
+                        else if (target === "assistant") allowed.push(state.pins.assistant, state.pins.owner);
+                        else if (target === "admin") allowed.push(state.pins.admin, state.pins.assistant, state.pins.owner);
+                        else if (target === "officer") allowed.push(state.pins.officer, state.pins.admin, state.pins.assistant, state.pins.owner);
+
+                        if (entered && allowed.includes(entered)) {
+                            state.role = target;
+                            persistState();
+                            renderHeaderAndHero();
+                            openModalById("roleMenuModal");
+                            showToast("เข้าสู่สิทธิ์" + ROLE_INFO[target].label + "สำเร็จ!");
+                        } else {
+                            showToast("รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+                        }
+                    });
+                }
+
+                const aiForm = document.getElementById("aiChatForm");
+                if (aiForm) {
+                    aiForm.addEventListener("submit", function (ev) {
+                        ev.preventDefault();
+                        const inp = document.getElementById("aiChatInput");
+                        const q = inp ? inp.value.trim() : "";
+                        if (!q) return;
+                        state.aiMessages.push({ sender: "user", text: q });
+                        state.aiMessages.push({ sender: "ai", text: replyAi(q) });
+                        if (inp) inp.value = "";
+                        persistState();
+                        renderAiMessages();
+                        addXp(10, "ใช้งานแชท AI");
+                    });
+                }
+
+                const recForm = document.getElementById("recruitForm");
+                if (recForm) {
+                    recForm.addEventListener("submit", function (ev) {
+                        ev.preventDefault();
+                        const name = ((document.getElementById("appNameInput") || {}).value || "").trim();
+                        const pos = (document.getElementById("appRoleSelect") || {}).value || "แอดมิน";
+                        const contact = ((document.getElementById("appContactInput") || {}).value || "").trim();
+                        const note = ((document.getElementById("appNoteInput") || {}).value || "").trim();
+
+                        if (pos === "แอดมิน" && !state.recruitOpen.admin) {
+                            showToast("ขณะนี้ปิดรับสมัครตำแหน่งแอดมินชั่วคราว");
+                            return;
+                        }
+                        if (pos === "เจ้าหน้าที่ธุรการ" && !state.recruitOpen.officer) {
+                            showToast("ขณะนี้ปิดรับสมัครตำแหน่งเจ้าหน้าที่ธุรการชั่วคราว");
+                            return;
+                        }
+                        if (!name || !contact || !note) {
+                            showToast("กรุณากรอกข้อมูลใบสมัครให้ครบถ้วน");
+                            return;
+                        }
+
+                        state.applications.unshift({
+                            id: "APP-" + Math.floor(100 + Math.random() * 900),
+                            name: name,
+                            position: pos,
+                            contact: contact,
+                            note: note,
+                            status: "รอตรวจสอบ",
+                            time: currentClock()
+                        });
+                        persistState();
+                        recForm.reset();
+                        renderRecruitment();
+                        addXp(20, "ส่งใบสมัครทีมงาน");
+                        showToast("ส่งใบสมัครตำแหน่ง " + pos + " เรียบร้อยแล้ว!");
+                    });
+                }
+
+                const bugForm = document.getElementById("bugForm");
+                if (bugForm) {
+                    bugForm.addEventListener("submit", function (ev) {
+                        ev.preventDefault();
+                        const sender = ((document.getElementById("bugSenderInput") || {}).value || "").trim();
+                        const cat = (document.getElementById("bugCatSelect") || {}).value || "บัคหน้าเว็บ / การกดปุ่ม";
+                        const msg = ((document.getElementById("bugMsgInput") || {}).value || "").trim();
+                        if (!sender || !msg) return;
+
+                        state.bugs.unshift({
+                            id: "BUG-" + Math.floor(100 + Math.random() * 900),
+                            sender: sender,
+                            category: cat,
+                            message: msg,
+                            status: "รอดำเนินการ",
+                            time: currentClock()
+                        });
+                        persistState();
+                        bugForm.reset();
+                        renderBugs();
+                        addXp(15, "ส่งแจ้งบัค / ติดต่อเจ้าหน้าที่");
+                        showToast("ส่งรายงานบัคเรียบร้อยแล้ว!");
+                    });
+                }
+            }
+
+            function renderAllViews() {
+                renderHeaderAndHero();
+                renderDailyInsight();
+                renderKnowledge();
+                renderQuiz();
+                renderFlashcard();
+                renderAiMessages();
+                renderRecruitment();
+                renderBugs();
+            }
+
+            function bootPortal() {
+                closeModals();
+                trackVisit("เข้าใช้งาน PURPLE MIND 3D (2026)");
+                renderAllViews();
+                openTab(state.tab || "knowledge");
+                bindFormsAndInputs();
+                recordBanner("พร้อมใช้งานเต็มรูปแบบ");
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", bootPortal);
+            } else {
+                bootPortal();
+            }
+        })();
+    </script>
+</body>
+</html>
+```
