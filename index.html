@@ -1551,7 +1551,42 @@
             let activeKnowledgeId = "K01";
             let cmdCounter = 0;
 
-            function persistState() {
+            function persistState() {const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxSB1cuR-ZBzePhiDuws1qeReFeqEf1q5GGMQUaMRiI44NPfFfspqVgDzcgMKZ16tNeDw/exec";
+
+async function syncApplicationsFromSheet(renderFn) {
+  try {
+    const res = await fetch(SHEET_WEB_APP_URL, { method: "GET" });
+    const data = await res.json();
+    if (data && data.ok && Array.isArray(data.applications)) {
+      state.applications = data.applications;
+      persistState();
+      if (typeof renderFn === "function") renderFn();
+    }
+  } catch (_e) {}
+}
+
+async function sendApplicationToSheet(appObj) {
+  try {
+    await fetch(SHEET_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "create", application: appObj })
+    });
+  } catch (_e) {}
+}
+
+async function updateApplicationStatusInSheet(id, status) {
+  try {
+    await fetch(SHEET_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "updateStatus", id: id, status: status })
+    });
+  } catch (_e) {}
+}
+
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                 } catch (_e) {}
